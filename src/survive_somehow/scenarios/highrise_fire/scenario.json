@@ -1,0 +1,662 @@
+{
+  "id": "highrise_fire",
+  "version": 1,
+  "title": "Second Floor",
+  "category": "disaster",
+  "chaos_level": 4,
+  "description": "A fast-moving electrical fire has broken out in a high-rise office building. Reach the street or make it to the rooftop refuge before smoke and flames cut off the routes.",
+  "intro": "A sharp electrical blast shakes the 18th floor of Meridian Tower. The server room door is glowing orange, smoke is curling into the corridor, and the building alarm has not started. You are on the office floor with a few emergency supplies. Find a safe way out.",
+  "start_time": "14:20",
+  "start_location": "office_floor",
+  "initial_health": 100,
+  "initial_stamina": 100,
+  "initial_inventory": [
+    "fire_extinguisher",
+    "smoke_hood"
+  ],
+  "initial_environmental_hazards": {
+    "fire": {
+      "office_floor": 0,
+      "meeting_room": 0,
+      "east_corridor": 0,
+      "server_room": 2,
+      "north_stairwell": 0,
+      "floor_17_landing": 0,
+      "fire_control_room": 0,
+      "floor_10_landing": 0,
+      "ground_lobby": 0,
+      "main_entrance": 0,
+      "west_stairwell": 0,
+      "roof_access": 0,
+      "rooftop_refuge": 0
+    },
+    "smoke": {
+      "office_floor": 1,
+      "meeting_room": 1,
+      "east_corridor": 1,
+      "server_room": 3,
+      "north_stairwell": 1,
+      "floor_17_landing": 0,
+      "fire_control_room": 0,
+      "floor_10_landing": 0,
+      "ground_lobby": 0,
+      "main_entrance": 0,
+      "west_stairwell": 1,
+      "roof_access": 0,
+      "rooftop_refuge": 0
+    }
+  },
+  "mechanics": {
+    "highrise_fire": {
+      "initial_state": {
+        "alarm_active": false,
+        "sprinklers_active": false,
+        "stairwell_fan_active": false,
+        "fire_door_closed": false,
+        "roof_signal_sent": false,
+        "rescue_available_at": null,
+        "last_spread_minute": 0,
+        "sprinkler_pressure": "available"
+      },
+      "rescue_delay_seconds": 90,
+      "ids": {
+        "objects": {
+          "alarm_panel": "alarm_panel",
+          "fire_door": "fire_door",
+          "sprinkler_controls": "sprinkler_controls",
+          "stairwell_fan_controls": "stairwell_fan_controls",
+          "building_exit": "building_exit",
+          "roof_beacon": "roof_beacon",
+          "fire_source": "server_room_fire"
+        },
+        "items": {
+          "fire_extinguisher": "fire_extinguisher",
+          "smoke_hood": "smoke_hood"
+        },
+        "locations": {
+          "server_room": "server_room",
+          "roof_refuge": "rooftop_refuge",
+          "main_entrance": "main_entrance"
+        }
+      },
+      "hazard_ids": {
+        "fire": "fire",
+        "smoke": "smoke"
+      },
+      "fire_sources": [
+        "server_room"
+      ],
+      "combustible_locations": [
+        "office_floor",
+        "meeting_room",
+        "east_corridor",
+        "server_room",
+        "west_stairwell",
+        "roof_access"
+      ],
+      "sprinkler_protected_locations": [
+        "server_room",
+        "east_corridor",
+        "office_floor",
+        "meeting_room"
+      ],
+      "pressurized_locations": [
+        "north_stairwell",
+        "floor_17_landing",
+        "floor_10_landing"
+      ],
+      "fire_door_connection": [
+        "server_room",
+        "east_corridor"
+      ]
+    }
+  },
+  "locations": {
+    "office_floor": {
+      "id": "office_floor",
+      "name": "18th-Floor Office",
+      "description": "A modern office floor with scattered chairs, desks and emergency signage. The east corridor leads toward the server room and two stairwells.",
+      "player_hint": "A sharp electrical smell hangs in the air. The corridor is still passable.",
+      "connections": [
+        "meeting_room",
+        "east_corridor"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "alarm_panel"
+      ],
+      "features": [
+        {
+          "id": "office_desks",
+          "name": "Office Desks",
+          "description": "Heavy desks and chairs provide possible cover.",
+          "aliases": [
+            "desk",
+            "workstation"
+          ],
+          "material": "wood and steel",
+          "condition": "intact",
+          "resistance": 4,
+          "affordances": [
+            "cover",
+            "move",
+            "climb"
+          ],
+          "physical_properties": {
+            "mass_kg": 35
+          }
+        }
+      ]
+    },
+    "meeting_room": {
+      "id": "meeting_room",
+      "name": "Meeting Room",
+      "description": "A glass-walled meeting room. Leah, a colleague, is crouched beside the table and struggling to breathe.",
+      "player_hint": "Leah is here. The room is currently away from the visible flames.",
+      "connections": [
+        "office_floor"
+      ],
+      "searchable_items": [
+        "first_aid_kit"
+      ],
+      "object_ids": [],
+      "features": [
+        {
+          "id": "meeting_table",
+          "name": "Meeting Table",
+          "description": "A heavy table with a solid central frame.",
+          "material": "wood and steel",
+          "condition": "intact",
+          "resistance": 5,
+          "affordances": [
+            "cover",
+            "move"
+          ]
+        }
+      ]
+    },
+    "east_corridor": {
+      "id": "east_corridor",
+      "name": "East Corridor",
+      "description": "A long corridor outside the office and server room. A heavy fire door separates the server-room side from the corridor. The north stairwell is signed as the primary evacuation route.",
+      "player_hint": "Smoke is collecting near the ceiling. The north stairwell and west stairwell are both marked.",
+      "connections": [
+        "office_floor",
+        "server_room",
+        "north_stairwell",
+        "west_stairwell"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "fire_door"
+      ],
+      "features": [
+        {
+          "id": "ceiling_sprinkler_line",
+          "name": "Ceiling Sprinkler Line",
+          "description": "A network of sprinkler heads runs along the ceiling.",
+          "aliases": [
+            "sprinklers",
+            "sprinkler pipe"
+          ],
+          "material": "steel and water pipe",
+          "condition": "pressurized",
+          "resistance": 2,
+          "affordances": [
+            "inspect"
+          ]
+        }
+      ]
+    },
+    "server_room": {
+      "id": "server_room",
+      "name": "Server Room",
+      "description": "Racks of networking equipment are burning. The air is extremely hot, and smoke is pooling near the ceiling.",
+      "player_hint": "The active fire is here. Entering without protection is dangerous.",
+      "connections": [
+        "east_corridor"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "server_room_fire"
+      ],
+      "features": [
+        {
+          "id": "server_racks",
+          "name": "Server Racks",
+          "description": "Tall equipment racks with melting cable bundles.",
+          "material": "steel and plastic",
+          "condition": "burning",
+          "resistance": 5,
+          "affordances": [
+            "inspect",
+            "cover"
+          ]
+        }
+      ]
+    },
+    "north_stairwell": {
+      "id": "north_stairwell",
+      "name": "North Stairwell",
+      "description": "A concrete evacuation stairwell descending toward the ground floor. Its pressurization system is designed to keep smoke out.",
+      "player_hint": "The stairwell is currently clearer than the office corridor.",
+      "connections": [
+        "east_corridor",
+        "floor_17_landing"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "features": [
+        {
+          "id": "stairwell_handrail",
+          "name": "Stairwell Handrail",
+          "description": "A fixed handrail runs down the concrete stairs.",
+          "material": "steel",
+          "condition": "secure",
+          "resistance": 7,
+          "affordances": [
+            "hold",
+            "anchor"
+          ]
+        }
+      ]
+    },
+    "floor_17_landing": {
+      "id": "floor_17_landing",
+      "name": "17th-Floor Landing",
+      "description": "A protected landing with a fire-control room and access to the lower stairwell.",
+      "player_hint": "Fire-system controls are nearby. The stairs continue down.",
+      "connections": [
+        "north_stairwell",
+        "fire_control_room",
+        "floor_10_landing"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "features": []
+    },
+    "fire_control_room": {
+      "id": "fire_control_room",
+      "name": "Fire Control Room",
+      "description": "A compact service room containing sprinkler and stairwell pressurization controls.",
+      "player_hint": "The sprinkler valve and stairwell fan controls are mounted on the wall.",
+      "connections": [
+        "floor_17_landing"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "sprinkler_controls",
+        "stairwell_fan_controls"
+      ],
+      "features": []
+    },
+    "floor_10_landing": {
+      "id": "floor_10_landing",
+      "name": "10th-Floor Landing",
+      "description": "A lower stairwell landing. The staircase continues toward the ground lobby.",
+      "player_hint": "The ground lobby is several flights below.",
+      "connections": [
+        "floor_17_landing",
+        "ground_lobby"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "features": []
+    },
+    "ground_lobby": {
+      "id": "ground_lobby",
+      "name": "Ground-Floor Lobby",
+      "description": "The building lobby is hazy but still passable. The main entrance is ahead.",
+      "player_hint": "The main entrance leads directly onto the street.",
+      "connections": [
+        "floor_10_landing",
+        "main_entrance"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "features": []
+    },
+    "main_entrance": {
+      "id": "main_entrance",
+      "name": "Main Entrance",
+      "description": "The outer doors open onto a clear street away from the tower.",
+      "player_hint": "The street is just beyond the exit doors.",
+      "connections": [
+        "ground_lobby"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "building_exit"
+      ],
+      "features": []
+    },
+    "west_stairwell": {
+      "id": "west_stairwell",
+      "name": "West Stairwell",
+      "description": "A secondary stairwell that rises toward the roof. Smoke sometimes leaks through its lower fire door.",
+      "player_hint": "This stairwell leads upward to the rooftop refuge.",
+      "connections": [
+        "east_corridor",
+        "roof_access"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "features": []
+    },
+    "roof_access": {
+      "id": "roof_access",
+      "name": "Rooftop Access",
+      "description": "A narrow access landing behind a heavy roof door. The rooftop refuge is immediately beyond.",
+      "player_hint": "The rooftop refuge is accessible through the next door.",
+      "connections": [
+        "west_stairwell",
+        "rooftop_refuge"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "features": []
+    },
+    "rooftop_refuge": {
+      "id": "rooftop_refuge",
+      "name": "Rooftop Refuge",
+      "description": "A marked refuge area with a high-visibility emergency beacon and a clear view of the surrounding district.",
+      "player_hint": "A roof beacon can transmit your position. Stay in the refuge once you have signaled.",
+      "connections": [
+        "roof_access"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "roof_beacon"
+      ],
+      "features": []
+    }
+  },
+  "items": {
+    "fire_extinguisher": {
+      "id": "fire_extinguisher",
+      "name": "Portable Fire Extinguisher",
+      "description": "A compact dry-chemical extinguisher with one useful discharge remaining.",
+      "consumable": true,
+      "condition": "charged",
+      "tags": [
+        "fire_safety",
+        "tool"
+      ],
+      "aliases": [
+        "extinguisher",
+        "dry chemical extinguisher"
+      ],
+      "material": "steel and chemical powder",
+      "weight_class": "medium",
+      "durability": 100,
+      "tool_strength": 0,
+      "affordances": [
+        "extinguish",
+        "apply_force",
+        "use_tool"
+      ],
+      "physical_properties": {
+        "single_use": true,
+        "rated_for_electrical_fires": true
+      }
+    },
+    "smoke_hood": {
+      "id": "smoke_hood",
+      "name": "Emergency Smoke Hood",
+      "description": "A sealed emergency hood with a short-duration filter.",
+      "consumable": true,
+      "condition": "sealed",
+      "tags": [
+        "protective_equipment",
+        "respiratory"
+      ],
+      "aliases": [
+        "hood",
+        "respirator"
+      ],
+      "material": "filter fabric and polymer",
+      "weight_class": "light",
+      "durability": 100,
+      "tool_strength": 0,
+      "affordances": [
+        "protect",
+        "wear"
+      ],
+      "physical_properties": {
+        "smoke_protection": true,
+        "duration_seconds": 600
+      }
+    },
+    "first_aid_kit": {
+      "id": "first_aid_kit",
+      "name": "First-Aid Kit",
+      "description": "A compact kit containing basic dressings and an emergency inhaler.",
+      "consumable": true,
+      "condition": "sealed",
+      "tags": [
+        "medical"
+      ],
+      "aliases": [
+        "medical kit",
+        "first aid"
+      ],
+      "material": "fabric and plastic",
+      "weight_class": "light",
+      "durability": 100,
+      "tool_strength": 0,
+      "affordances": [
+        "medical",
+        "treat"
+      ],
+      "physical_properties": {
+        "uses": 1
+      }
+    }
+  },
+  "objects": {
+    "alarm_panel": {
+      "id": "alarm_panel",
+      "name": "Manual Fire Alarm",
+      "location_id": "office_floor",
+      "description": "A manual pull station connected to the building alarm.",
+      "object_type": "control",
+      "aliases": [
+        "fire alarm",
+        "alarm pull station",
+        "pull alarm"
+      ],
+      "material": "plastic and wiring",
+      "condition": "ready",
+      "resistance": 1,
+      "affordances": [
+        "operate",
+        "manipulate",
+        "signal"
+      ],
+      "physical_properties": {
+        "system": "building_alarm"
+      }
+    },
+    "fire_door": {
+      "id": "fire_door",
+      "name": "Server-Room Fire Door",
+      "location_id": "east_corridor",
+      "description": "A self-closing fire door that can seal the server room off from the corridor.",
+      "object_type": "barrier",
+      "aliases": [
+        "fire door",
+        "server room door"
+      ],
+      "material": "reinforced steel",
+      "condition": "open",
+      "resistance": 3,
+      "affordances": [
+        "close",
+        "operate",
+        "manipulate"
+      ],
+      "physical_properties": {
+        "blocks_connection": "server_room::east_corridor"
+      }
+    },
+    "server_room_fire": {
+      "id": "server_room_fire",
+      "name": "Server-Room Fire",
+      "location_id": "server_room",
+      "description": "An active electrical fire burning in a rack of servers.",
+      "object_type": "hazard",
+      "aliases": [
+        "fire",
+        "flames",
+        "server fire"
+      ],
+      "material": "electrical and plastic",
+      "condition": "burning",
+      "resistance": 0,
+      "affordances": [
+        "extinguish",
+        "inspect"
+      ],
+      "physical_properties": {
+        "hazard_id": "fire"
+      }
+    },
+    "sprinkler_controls": {
+      "id": "sprinkler_controls",
+      "name": "Sprinkler System Valve",
+      "location_id": "fire_control_room",
+      "description": "A manual valve that activates the sprinkler network in the office and server-room zone.",
+      "object_type": "control",
+      "aliases": [
+        "sprinkler valve",
+        "sprinkler controls",
+        "sprinklers"
+      ],
+      "material": "steel and brass",
+      "condition": "available",
+      "resistance": 2,
+      "affordances": [
+        "operate",
+        "manipulate"
+      ],
+      "physical_properties": {
+        "system": "sprinklers"
+      }
+    },
+    "stairwell_fan_controls": {
+      "id": "stairwell_fan_controls",
+      "name": "Stairwell Pressurization Controls",
+      "location_id": "fire_control_room",
+      "description": "Controls the fan that keeps smoke from entering the north stairwell.",
+      "object_type": "control",
+      "aliases": [
+        "stairwell fan",
+        "pressurization fan",
+        "fan controls"
+      ],
+      "material": "steel and electronics",
+      "condition": "standby",
+      "resistance": 2,
+      "affordances": [
+        "operate",
+        "manipulate"
+      ],
+      "physical_properties": {
+        "system": "stairwell_pressurization"
+      }
+    },
+    "building_exit": {
+      "id": "building_exit",
+      "name": "Main Street Exit Doors",
+      "location_id": "main_entrance",
+      "description": "The final doors leading from the lobby to the street.",
+      "object_type": "escape",
+      "aliases": [
+        "exit doors",
+        "main exit",
+        "street exit"
+      ],
+      "material": "glass and steel",
+      "condition": "closed",
+      "resistance": 2,
+      "affordances": [
+        "open",
+        "operate",
+        "escape"
+      ],
+      "physical_properties": {
+        "terminal_exit": true
+      }
+    },
+    "roof_beacon": {
+      "id": "roof_beacon",
+      "name": "Rooftop Emergency Beacon",
+      "location_id": "rooftop_refuge",
+      "description": "A battery-backed rescue beacon with a clear line of sight over the city.",
+      "object_type": "communication",
+      "aliases": [
+        "roof signal",
+        "emergency beacon",
+        "rescue beacon"
+      ],
+      "material": "weatherproof electronics",
+      "condition": "working",
+      "resistance": 1,
+      "affordances": [
+        "signal",
+        "operate",
+        "communicate"
+      ],
+      "physical_properties": {
+        "line_of_sight": "open_sky"
+      }
+    }
+  },
+  "npcs": {
+    "leah": {
+      "id": "leah",
+      "name": "Leah",
+      "location_id": "meeting_room",
+      "description": "An office colleague who inhaled smoke while trying to reach the meeting room. She is alert but frightened.",
+      "help_time_seconds": 60,
+      "help_stamina_cost": 8,
+      "knowledge": [
+        "the west stairwell rises to the rooftop refuge",
+        "the north stairwell descends to the ground lobby"
+      ],
+      "motivations": [
+        "survive",
+        "help colleagues"
+      ],
+      "personality": "practical and anxious",
+      "route_guidance_destination": "east_corridor"
+    }
+  },
+  "recipes": {},
+  "action_costs": {
+    "inspect_seconds": 10,
+    "search_seconds": 25,
+    "move_seconds": 40,
+    "run_seconds": 28,
+    "run_stamina": 10,
+    "walk_stamina": 2,
+    "use_item_seconds": 18,
+    "interact_seconds": 20,
+    "rest_seconds": 45,
+    "rest_stamina_recovery": 20,
+    "wait_default_seconds": 30,
+    "wait_stamina_cost": 0,
+    "force_stamina_cost": 12,
+    "improvised_seconds": 40
+  },
+  "scoring": {
+    "successful_rescue": 50,
+    "health_max_points": 15,
+    "time_max_points": 10,
+    "resource_max_points": 10,
+    "npc_rescue_points": 10,
+    "optional_objective_points": 5,
+    "max_death_score": 49,
+    "target_time_seconds": 600
+  }
+}

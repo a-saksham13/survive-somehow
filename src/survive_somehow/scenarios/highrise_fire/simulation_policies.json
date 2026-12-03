@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "policies": [
+    {
+      "id": "direct_street_evacuation",
+      "description": "Use the north stairwell and reach the street exit without stopping to explore.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "east_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "north_stairwell"
+        },
+        {
+          "type": "move",
+          "destination_id": "floor_17_landing"
+        },
+        {
+          "type": "move",
+          "destination_id": "floor_10_landing"
+        },
+        {
+          "type": "move",
+          "destination_id": "ground_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "main_entrance"
+        },
+        {
+          "type": "interact",
+          "target_id": "building_exit"
+        }
+      ]
+    },
+    {
+      "id": "roof_beacon_rescue",
+      "description": "Use the west stairwell to reach the rooftop refuge, activate the beacon and wait for rescue.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "east_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "west_stairwell"
+        },
+        {
+          "type": "move",
+          "destination_id": "roof_access"
+        },
+        {
+          "type": "move",
+          "destination_id": "rooftop_refuge"
+        },
+        {
+          "type": "interact",
+          "target_id": "roof_beacon"
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 180
+        }
+      ]
+    },
+    {
+      "id": "activate_fire_systems_then_exit",
+      "description": "Close the server-room fire door, activate the sprinkler and stairwell systems, then evacuate to the street.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "east_corridor"
+        },
+        {
+          "type": "interact",
+          "target_id": "fire_door"
+        },
+        {
+          "type": "move",
+          "destination_id": "north_stairwell"
+        },
+        {
+          "type": "move",
+          "destination_id": "floor_17_landing"
+        },
+        {
+          "type": "move",
+          "destination_id": "fire_control_room"
+        },
+        {
+          "type": "interact",
+          "target_id": "sprinkler_controls"
+        },
+        {
+          "type": "interact",
+          "target_id": "stairwell_fan_controls"
+        },
+        {
+          "type": "move",
+          "destination_id": "floor_17_landing"
+        },
+        {
+          "type": "move",
+          "destination_id": "floor_10_landing"
+        },
+        {
+          "type": "move",
+          "destination_id": "ground_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "main_entrance"
+        },
+        {
+          "type": "interact",
+          "target_id": "building_exit"
+        }
+      ]
+    },
+    {
+      "id": "help_leah_then_evacuate",
+      "description": "Find Leah in the meeting room, stabilize her with the locally discovered first-aid kit, then evacuate through the north stairwell.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "meeting_room"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "use_item",
+          "item_id": "first_aid_kit",
+          "target_id": "leah"
+        },
+        {
+          "type": "move",
+          "destination_id": "office_floor"
+        },
+        {
+          "type": "move",
+          "destination_id": "east_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "north_stairwell"
+        },
+        {
+          "type": "move",
+          "destination_id": "floor_17_landing"
+        },
+        {
+          "type": "move",
+          "destination_id": "floor_10_landing"
+        },
+        {
+          "type": "move",
+          "destination_id": "ground_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "main_entrance"
+        },
+        {
+          "type": "interact",
+          "target_id": "building_exit"
+        }
+      ]
+    }
+  ]
+}

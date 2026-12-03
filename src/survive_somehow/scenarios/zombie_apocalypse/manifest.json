@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "zombie_apocalypse",
+  "version": 1,
+  "title": "Fore! The Dead",
+  "category": "horror",
+  "description": "A zombie outbreak has trapped you inside a luxury golf resort. Survive the horde, rescue whoever you can, and find a way out before the six-hour evacuation convoy arrives.",
+  "content_file": "scenario.json",
+  "mechanics": [
+    "zombie_outbreak"
+  ],
+  "tags": [
+    "zombies",
+    "comedy",
+    "infection",
+    "improvisation",
+    "golf-cart",
+    "survival"
+  ],
+  "simulation_policies_file": "simulation_policies.json"
+}

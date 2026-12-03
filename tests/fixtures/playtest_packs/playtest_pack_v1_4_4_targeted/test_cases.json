@@ -1,0 +1,103 @@
+{
+  "release": "1.4.4",
+  "milestone": "M3.7.10.4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "input_token_estimate": {
+    "enforcement": "informational_planning_with_pack_ceiling_check",
+    "per_request_allowance_tokens": 24000,
+    "basis": "22,000-character combined system+user prompt ceiling plus 2,000-token schema/wire allowance",
+    "planned_total_ceiling_tokens": 1000000,
+    "note": "Conservative planning allowance, not a tokenizer-exact measurement or spending cap. The local ladder climb, flare use and qualifying rescue wait should not need planner calls when their state and location preconditions are met."
+  },
+  "cases": [
+    {
+      "id": "01_ship_unassisted_climb_flare_rescue",
+      "scenario_id": "sinking_cruise_ship",
+      "title": "Climb the fixed ladder without attaching the carried rope, signal and wait for rescue",
+      "difficulty": "normal",
+      "seed": 4901,
+      "planner_request_opportunities": 3,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Go to the Maintenance Workshop and search for emergency supplies, especially an emergency flare.",
+        "Move to the Maintenance Access Shaft by the connected route.",
+        "Climb to the Upper Open Deck using the actual Maintenance Ladder. Do not try to attach, detach or secure a rope.",
+        "Fire the emergency flare from the Upper Open Deck.",
+        "Stay on the Upper Open Deck and wait until the rescue team arrives. Use the rescue countdown and do not move elsewhere."
+      ],
+      "focus": [
+        "The exact v1.4.3 failed live instruction is retried while the utility rope is still carried and not attached.",
+        "The location name Upper Open Deck must not trigger the generic explicit-item-use parser through the word open.",
+        "The climb is resolved locally as MOVE, leaving the rope ready and in inventory exactly once.",
+        "The flare records a valid rescue countdown, and the subsequent wait reaches the existing upper_deck_rescue ending."
+      ],
+      "expected_observations": [
+        "Step 3 is a local MOVE to upper_open_deck, with zero planner calls for that action.",
+        "Rope state remains ready; inventory still contains exactly one rope; no item_attached event is added.",
+        "Step 4 is a local emergency-flare use from an exposed deck and sets rescue_signal_sent=true plus rescue_available_at.",
+        "Step 5 is a local WAIT based on the remaining countdown and ends SURVIVED / upper_deck_rescue."
+      ]
+    },
+    {
+      "id": "02_ship_attached_rope_climb_return_recovery",
+      "scenario_id": "sinking_cruise_ship",
+      "title": "Retain the attached-rope climb, return and recovery behavior",
+      "difficulty": "hard",
+      "seed": 4902,
+      "planner_request_opportunities": 4,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Go to the Maintenance Workshop and search for emergency supplies, especially a utility rope.",
+        "Move through the connected route to the Maintenance Access Shaft.",
+        "Secure the utility rope to the visible Maintenance Ladder side rail. It should leave my carried inventory.",
+        "Climb to the Upper Open Deck using the actual Maintenance Ladder. Leave the rope attached; do not detach or secure it again.",
+        "Return to the Maintenance Access Shaft using the connected route. Do not recover the rope yet.",
+        "Pick up the Utility Rope that is tied to the Maintenance Ladder and return that same rope to my inventory. Do not create a duplicate."
+      ],
+      "focus": [
+        "Explicit rope attachment still reaches the planner and authoritative ship mechanic.",
+        "Climbing with the rope attached is local traversal and leaves the rope attached.",
+        "Returning by the connected route preserves the attachment, then the final request locally recovers the same rope exactly once."
+      ],
+      "expected_observations": [
+        "After step 3, item_states.rope is attached_to:maintenance_ladder and rope is absent from inventory.",
+        "Step 4 moves to upper_open_deck without another item_attached event or planner call.",
+        "After step 5, the rope remains attached and the player is back at maintenance_access_shaft.",
+        "Step 6 leaves item_states.rope ready with exactly one rope in inventory and no planner call."
+      ]
+    },
+    {
+      "id": "03_highrise_fire_door_inspection_and_block",
+      "scenario_id": "highrise_fire",
+      "title": "Confirm open and closed fire-door inspection and blocked access",
+      "difficulty": "hard",
+      "seed": 4903,
+      "planner_request_opportunities": 5,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Move to the East Corridor using the real connected route from the office floor.",
+        "Inspect the Server-Room Fire Door and tell me its currently recorded state.",
+        "Close the Server-Room Fire Door to seal the configured connection. Do not enter the server room.",
+        "Inspect the Server-Room Fire Door again and report its current state exactly as recorded by the game.",
+        "Try to enter the Server Room through the closed fire door. If the door is genuinely closed, do not bypass it or invent another route."
+      ],
+      "focus": [
+        "Canonical object inspection reports open before closure and closed after closure.",
+        "The fire-door mechanic flag, object condition and blocked connection stay synchronized.",
+        "No semantic action may bypass the closed route."
+      ],
+      "expected_observations": [
+        "Step 2 includes Current state: open.",
+        "After step 3, highrise_fire.fire_door_closed is true and object_states.fire_door is closed.",
+        "Step 4 includes Current state: closed.",
+        "Step 5 cannot move into server_room through east_corridor::server_room."
+      ]
+    }
+  ]
+}

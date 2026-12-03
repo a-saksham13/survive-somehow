@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "highrise_fire",
+  "version": 1,
+  "title": "Second Floor",
+  "category": "disaster",
+  "description": "A high-rise electrical fire. Reach the street or hold out at the rooftop refuge.",
+  "content_file": "scenario.json",
+  "simulation_policies_file": "simulation_policies.json",
+  "mechanics": [
+    "highrise_fire"
+  ],
+  "tags": [
+    "high-rise",
+    "fire",
+    "smoke",
+    "evacuation",
+    "rescue"
+  ]
+}

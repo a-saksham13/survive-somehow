@@ -1,0 +1,841 @@
+{
+  "id": "zombie_apocalypse",
+  "version": 1,
+  "title": "Fore! The Dead",
+  "category": "horror",
+  "chaos_level": 4,
+  "description": "A zombie outbreak has trapped you inside a luxury golf resort. Infected spread through the resort in escalating waves. Find supplies, manage noise, use the cold-storage room as a temporary barricade or escape before the six-hour evacuation convoy arrives.",
+  "intro": "It is 10:17 PM at the Fairway Palms Resort. The emergency broadcast has just announced a zombie outbreak in the surrounding district. Staff are missing, guests are panicking, and something is pounding on the lobby doors. An evacuation convoy is expected in six hours. The outbreak will advance in waves, so no public room stays safe forever. Dave at reception says he has a plan. This is not reassuring. Find supplies, manage noise, watch for bites, and get out alive. The insulated walk-in cold storage can be secured from inside for about 45 minutes, but sealing it blocks both exits and the door will eventually fail. Almost any physically plausible plan is worth trying.",
+  "start_time": "22:17",
+  "start_location": "reception",
+  "initial_health": 100,
+  "initial_stamina": 100,
+  "initial_inventory": [
+    "flashlight",
+    "snack_bar"
+  ],
+  "initial_environmental_hazards": {
+    "zombies": {
+      "reception": 0,
+      "resort_lobby": 0,
+      "buffet": 1,
+      "commercial_kitchen": 0,
+      "cold_storage": 2,
+      "pool_deck": 2,
+      "locker_room": 1,
+      "golf_cart_garage": 0,
+      "golf_course": 1,
+      "clubhouse": 0,
+      "pro_shop": 0,
+      "security_office": 0,
+      "service_corridor": 1,
+      "maintenance_shed": 0,
+      "generator_room": 1,
+      "parking_lot": 1,
+      "service_road": 2,
+      "rooftop_stairs": 0,
+      "rooftop_helipad": 0
+    }
+  },
+  "mechanics": {
+    "zombie_outbreak": {
+      "evacuation_at_seconds": 21600,
+      "rescue_delay_seconds": 240,
+      "outbreak_wave_interval_seconds": 720,
+      "cold_storage_shelter_duration_seconds": 2700
+    }
+  },
+  "locations": {
+    "reception": {
+      "id": "reception",
+      "name": "Reception",
+      "description": "The resort reception is deserted apart from a ringing desk phone and Dave, who is explaining the zombie situation to a potted plant.",
+      "player_hint": "Dave looks injured but insists he has a plan.",
+      "connections": [
+        "resort_lobby"
+      ],
+      "searchable_items": [],
+      "object_ids": []
+    },
+    "resort_lobby": {
+      "id": "resort_lobby",
+      "name": "Grand Lobby",
+      "description": "A chandelier sways above overturned furniture. The lobby connects most public areas.",
+      "player_hint": "A wide lobby with several routes and very little cover.",
+      "connections": [
+        "reception",
+        "buffet",
+        "pool_deck",
+        "security_office"
+      ],
+      "searchable_items": [],
+      "object_ids": []
+    },
+    "buffet": {
+      "id": "buffet",
+      "name": "Buffet Restaurant",
+      "description": "Half-eaten dinners sit beneath warm serving lamps. The smell is attracting unwanted guests.",
+      "player_hint": "Food, drinks and a few questionable leftovers.",
+      "connections": [
+        "resort_lobby",
+        "commercial_kitchen"
+      ],
+      "searchable_items": [
+        "energy_drink",
+        "snack_bar"
+      ],
+      "object_ids": []
+    },
+    "commercial_kitchen": {
+      "id": "commercial_kitchen",
+      "name": "Commercial Kitchen",
+      "description": "Industrial ovens, knives and metal counters make this room useful and dangerous.",
+      "player_hint": "Tools and supplies are scattered around the kitchen.",
+      "connections": [
+        "buffet",
+        "cold_storage",
+        "service_corridor"
+      ],
+      "searchable_items": [
+        "first_aid_kit"
+      ],
+      "object_ids": []
+    },
+    "cold_storage": {
+      "id": "cold_storage",
+      "name": "Walk-in Cold Storage",
+      "description": "A heavy insulated sliding door separates this walk-in room from the rest of the kitchen complex. The door can be secured from inside for a short-lived defensive position, though doing so blocks both exits and the frame will eventually fail.",
+      "player_hint": "A temporary shelter if you secure the heavy insulated door from inside. It buys about 45 minutes; use that time to recover and plan an exit.",
+      "connections": [
+        "commercial_kitchen",
+        "service_corridor"
+      ],
+      "searchable_items": [
+        "snack_bar"
+      ],
+      "object_ids": [
+        "cold_storage_door"
+      ]
+    },
+    "pool_deck": {
+      "id": "pool_deck",
+      "name": "Swimming Pool Deck",
+      "description": "The pool lights flicker. Wet tiles, deck chairs and distant groans make this a poor place to sprint.",
+      "player_hint": "Slippery tiles and an open pool; Maya may be nearby.",
+      "connections": [
+        "resort_lobby",
+        "locker_room",
+        "golf_course"
+      ],
+      "searchable_items": [
+        "pool_ring"
+      ],
+      "object_ids": []
+    },
+    "locker_room": {
+      "id": "locker_room",
+      "name": "Locker Rooms",
+      "description": "Lockers stand open and abandoned. There may be useful supplies, but the room has several blind corners.",
+      "player_hint": "A tight route between the pool and service corridor.",
+      "connections": [
+        "pool_deck",
+        "service_corridor"
+      ],
+      "searchable_items": [
+        "first_aid_kit"
+      ],
+      "object_ids": []
+    },
+    "golf_cart_garage": {
+      "id": "golf_cart_garage",
+      "name": "Golf Cart Garage",
+      "description": "Rows of electric carts sit beside a workbench. One appears to be in surprisingly good condition.",
+      "player_hint": "A golf cart, spare parts and possibly its keys.",
+      "connections": [
+        "golf_course",
+        "service_corridor"
+      ],
+      "searchable_items": [
+        "golf_cart_keys"
+      ],
+      "object_ids": [
+        "golf_cart"
+      ]
+    },
+    "golf_course": {
+      "id": "golf_course",
+      "name": "Golf Course",
+      "description": "Moonlight falls across open fairways. The course offers long sightlines and very little protection.",
+      "player_hint": "Open terrain; the clubhouse and parking lot are visible.",
+      "connections": [
+        "pool_deck",
+        "golf_cart_garage",
+        "clubhouse",
+        "parking_lot"
+      ],
+      "searchable_items": [
+        "golf_balls"
+      ],
+      "object_ids": []
+    },
+    "clubhouse": {
+      "id": "clubhouse",
+      "name": "Clubhouse",
+      "description": "The bar is overturned. A television silently shows an emergency broadcast.",
+      "player_hint": "A defensible public building with access to the pro shop and roof stairs.",
+      "connections": [
+        "golf_course",
+        "pro_shop",
+        "rooftop_stairs"
+      ],
+      "searchable_items": [],
+      "object_ids": []
+    },
+    "pro_shop": {
+      "id": "pro_shop",
+      "name": "Pro Shop",
+      "description": "Golf equipment hangs on display. A rack of clubs is still standing.",
+      "player_hint": "Sporting equipment may be more useful than it looks.",
+      "connections": [
+        "clubhouse",
+        "parking_lot"
+      ],
+      "searchable_items": [
+        "golf_club"
+      ],
+      "object_ids": []
+    },
+    "security_office": {
+      "id": "security_office",
+      "name": "Security Office",
+      "description": "A wall of camera feeds shows movement across the resort. A radio and alarm controls remain powered.",
+      "player_hint": "Cameras, a distress radio, emergency siren and access cards.",
+      "connections": [
+        "resort_lobby",
+        "service_corridor",
+        "rooftop_stairs"
+      ],
+      "searchable_items": [
+        "service_keycard",
+        "road_flare",
+        "antiviral_dose"
+      ],
+      "object_ids": [
+        "emergency_siren",
+        "security_radio"
+      ]
+    },
+    "service_corridor": {
+      "id": "service_corridor",
+      "name": "Service Corridor",
+      "description": "A narrow back-of-house corridor connects the kitchen, garage and utility rooms.",
+      "player_hint": "A useful shortcut, though the infected have started wandering here.",
+      "connections": [
+        "commercial_kitchen",
+        "cold_storage",
+        "locker_room",
+        "golf_cart_garage",
+        "security_office",
+        "maintenance_shed",
+        "generator_room",
+        "parking_lot"
+      ],
+      "searchable_items": [],
+      "object_ids": []
+    },
+    "maintenance_shed": {
+      "id": "maintenance_shed",
+      "name": "Maintenance Shed",
+      "description": "Paint tins, tools and several plants sit under a flickering fluorescent light. One mushroom is a suspicious shade of blue.",
+      "player_hint": "Tools, a strange mushroom and an alarming lack of ventilation.",
+      "connections": [
+        "service_corridor",
+        "generator_room"
+      ],
+      "searchable_items": [
+        "blue_mushroom",
+        "screwdriver"
+      ],
+      "object_ids": []
+    },
+    "generator_room": {
+      "id": "generator_room",
+      "name": "Generator Room",
+      "description": "The backup generator is idle. Its controls can restore power, but starting it will be loud.",
+      "player_hint": "A generator switch and a strong smell of diesel.",
+      "connections": [
+        "service_corridor",
+        "maintenance_shed"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "generator_switch"
+      ]
+    },
+    "parking_lot": {
+      "id": "parking_lot",
+      "name": "Parking Lot",
+      "description": "Abandoned cars block several spaces. The service road gate is visible beyond the lot.",
+      "player_hint": "Vehicles, cover and the route to the perimeter gate.",
+      "connections": [
+        "golf_course",
+        "pro_shop",
+        "service_corridor",
+        "service_road"
+      ],
+      "searchable_items": [],
+      "object_ids": []
+    },
+    "service_road": {
+      "id": "service_road",
+      "name": "Service Road",
+      "description": "The resort perimeter gate opens onto a quiet service road. A keycard reader blinks red.",
+      "player_hint": "A locked gate is the most direct route out.",
+      "connections": [
+        "parking_lot"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "service_gate"
+      ]
+    },
+    "rooftop_stairs": {
+      "id": "rooftop_stairs",
+      "name": "Rooftop Stairwell",
+      "description": "The stairwell climbs above the resort. Groans echo from below.",
+      "player_hint": "A narrow but mostly sheltered climb to the roof.",
+      "connections": [
+        "clubhouse",
+        "security_office",
+        "rooftop_helipad"
+      ],
+      "searchable_items": [],
+      "object_ids": []
+    },
+    "rooftop_helipad": {
+      "id": "rooftop_helipad",
+      "name": "Rooftop Helipad",
+      "description": "Wind whips across the helipad. A beacon and painted landing marker are still visible.",
+      "player_hint": "An exposed rooftop with an emergency beacon and helicopter landing zone.",
+      "connections": [
+        "rooftop_stairs"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "roof_beacon"
+      ]
+    }
+  },
+  "items": {
+    "flashlight": {
+      "name": "Flashlight",
+      "description": "A compact flashlight with a working battery.",
+      "consumable": false,
+      "tags": [
+        "light",
+        "tool"
+      ],
+      "affordances": [
+        "illuminate"
+      ],
+      "material": "plastic",
+      "weight_class": "light",
+      "tool_strength": 1,
+      "id": "flashlight",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "snack_bar": {
+      "name": "Protein Bar",
+      "description": "A slightly crushed but edible protein bar.",
+      "consumable": true,
+      "tags": [
+        "food"
+      ],
+      "affordances": [
+        "eat"
+      ],
+      "material": "food",
+      "weight_class": "light",
+      "id": "snack_bar",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "energy_drink": {
+      "name": "Energy Drink",
+      "description": "A highly caffeinated sports drink.",
+      "consumable": true,
+      "tags": [
+        "drink"
+      ],
+      "affordances": [
+        "drink"
+      ],
+      "material": "liquid",
+      "weight_class": "light",
+      "id": "energy_drink",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "first_aid_kit": {
+      "name": "First-Aid Kit",
+      "description": "A basic first-aid kit for treating injuries.",
+      "consumable": true,
+      "tags": [
+        "medical"
+      ],
+      "affordances": [
+        "medical",
+        "treat",
+        "heal"
+      ],
+      "material": "medical",
+      "weight_class": "medium",
+      "id": "first_aid_kit",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "golf_cart_keys": {
+      "name": "Golf Cart Keys",
+      "description": "A set of keys labelled CART 07.",
+      "consumable": false,
+      "tags": [
+        "key"
+      ],
+      "affordances": [
+        "unlock",
+        "start"
+      ],
+      "material": "metal",
+      "weight_class": "light",
+      "id": "golf_cart_keys",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "golf_club": {
+      "name": "Golf Club",
+      "description": "A sturdy iron golf club. The resort probably expects it to be used for golf.",
+      "consumable": false,
+      "tags": [
+        "tool",
+        "weapon"
+      ],
+      "affordances": [
+        "strike",
+        "swing",
+        "attack",
+        "lever"
+      ],
+      "material": "metal",
+      "weight_class": "medium",
+      "tool_strength": 4,
+      "physical_properties": {
+        "reach_m": 1.1
+      },
+      "id": "golf_club",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100
+    },
+    "golf_balls": {
+      "name": "Golf Balls",
+      "description": "A pouch containing several solid golf balls.",
+      "consumable": true,
+      "tags": [
+        "distraction",
+        "throwable"
+      ],
+      "affordances": [
+        "throw",
+        "distract"
+      ],
+      "material": "rubber",
+      "weight_class": "light",
+      "id": "golf_balls",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "blue_mushroom": {
+      "name": "Mysterious Blue Mushroom",
+      "description": "A bright blue mushroom growing beside the maintenance shed. It is not identified as safe to eat.",
+      "consumable": true,
+      "tags": [
+        "plant",
+        "unknown_food"
+      ],
+      "affordances": [
+        "eat"
+      ],
+      "material": "fungus",
+      "weight_class": "light",
+      "id": "blue_mushroom",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "road_flare": {
+      "name": "Road Flare",
+      "description": "A bright emergency flare that can be seen from a distance.",
+      "consumable": true,
+      "tags": [
+        "signal",
+        "light"
+      ],
+      "affordances": [
+        "signal",
+        "ignite",
+        "distract"
+      ],
+      "material": "pyrotechnic",
+      "weight_class": "light",
+      "id": "road_flare",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "antiviral_dose": {
+      "name": "Experimental Antiviral Dose",
+      "description": "An experimental injection stored with emergency medical supplies. It can stabilize the zombie infection.",
+      "consumable": true,
+      "tags": [
+        "medical",
+        "antiviral"
+      ],
+      "affordances": [
+        "treat_infection"
+      ],
+      "material": "medical",
+      "weight_class": "light",
+      "id": "antiviral_dose",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "service_keycard": {
+      "name": "Service Gate Keycard",
+      "description": "A staff access card for the resort perimeter gate.",
+      "consumable": false,
+      "tags": [
+        "key",
+        "access"
+      ],
+      "affordances": [
+        "unlock",
+        "open"
+      ],
+      "material": "plastic",
+      "weight_class": "light",
+      "id": "service_keycard",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "screwdriver": {
+      "name": "Screwdriver",
+      "description": "A sturdy flat-head screwdriver from the maintenance shed.",
+      "consumable": false,
+      "tags": [
+        "tool"
+      ],
+      "affordances": [
+        "pry",
+        "turn",
+        "force"
+      ],
+      "material": "steel",
+      "weight_class": "light",
+      "tool_strength": 3,
+      "id": "screwdriver",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    },
+    "pool_ring": {
+      "name": "Inflatable Pool Ring",
+      "description": "A large inflatable pool ring. It might keep something afloat, but it is not armour.",
+      "consumable": false,
+      "tags": [
+        "flotation",
+        "improvised"
+      ],
+      "affordances": [
+        "float",
+        "flotation"
+      ],
+      "material": "vinyl",
+      "weight_class": "light",
+      "id": "pool_ring",
+      "aliases": [],
+      "condition": "intact",
+      "durability": 100,
+      "physical_properties": {}
+    }
+  },
+  "objects": {
+    "golf_cart": {
+      "name": "Golf Cart 07",
+      "location_id": "golf_cart_garage",
+      "description": "An electric golf cart with a key ignition, a half-full battery and an alarming number of loose panels.",
+      "object_type": "vehicle",
+      "aliases": [
+        "golf cart",
+        "cart",
+        "buggy"
+      ],
+      "material": "metal",
+      "condition": "parked",
+      "resistance": 2,
+      "tool_strength": 1,
+      "durability": 75,
+      "affordances": [
+        "operate",
+        "drive",
+        "interact"
+      ],
+      "physical_properties": {
+        "seats": 2,
+        "electric": true
+      },
+      "id": "golf_cart",
+      "weak_points": [],
+      "discovery_clue": ""
+    },
+    "emergency_siren": {
+      "name": "Emergency Siren Controls",
+      "location_id": "security_office",
+      "description": "Controls the resort-wide emergency siren. Activating it will be extremely loud.",
+      "object_type": "control",
+      "aliases": [
+        "siren",
+        "alarm",
+        "alarm controls"
+      ],
+      "material": "plastic",
+      "condition": "off",
+      "resistance": 1,
+      "affordances": [
+        "activate",
+        "interact",
+        "operate"
+      ],
+      "id": "emergency_siren",
+      "physical_properties": {},
+      "weak_points": [],
+      "discovery_clue": ""
+    },
+    "security_radio": {
+      "name": "Emergency Security Radio",
+      "location_id": "security_office",
+      "description": "A backup radio connected to emergency services. It can request a helicopter pickup at the rooftop helipad.",
+      "object_type": "device",
+      "aliases": [
+        "radio",
+        "security radio",
+        "emergency radio"
+      ],
+      "material": "plastic",
+      "condition": "working",
+      "affordances": [
+        "signal",
+        "communicate",
+        "interact"
+      ],
+      "id": "security_radio",
+      "physical_properties": {},
+      "weak_points": [],
+      "discovery_clue": ""
+    },
+    "service_gate": {
+      "name": "Perimeter Service Gate",
+      "location_id": "service_road",
+      "description": "A heavy metal gate with a keycard reader and a manual locking mechanism.",
+      "object_type": "barrier",
+      "aliases": [
+        "service gate",
+        "perimeter gate",
+        "metal gate"
+      ],
+      "material": "steel",
+      "condition": "locked",
+      "resistance": 6,
+      "tool_strength": 0,
+      "durability": 100,
+      "affordances": [
+        "open",
+        "unlock",
+        "force",
+        "break"
+      ],
+      "physical_properties": {
+        "locked": true
+      },
+      "id": "service_gate",
+      "weak_points": [],
+      "discovery_clue": ""
+    },
+    "roof_beacon": {
+      "name": "Rooftop Emergency Beacon",
+      "location_id": "rooftop_helipad",
+      "description": "A beacon with a manual activation switch. A helicopter can reach the helipad after a distress call.",
+      "object_type": "signal_device",
+      "aliases": [
+        "roof beacon",
+        "emergency beacon",
+        "helipad beacon"
+      ],
+      "material": "metal",
+      "condition": "off",
+      "resistance": 1,
+      "affordances": [
+        "activate",
+        "signal",
+        "interact"
+      ],
+      "id": "roof_beacon",
+      "physical_properties": {},
+      "weak_points": [],
+      "discovery_clue": ""
+    },
+    "generator_switch": {
+      "name": "Backup Generator Switch",
+      "location_id": "generator_room",
+      "description": "A heavy switch that starts the backup generator. It will make a lot of noise.",
+      "object_type": "control",
+      "aliases": [
+        "generator",
+        "generator switch"
+      ],
+      "material": "metal",
+      "condition": "off",
+      "resistance": 2,
+      "affordances": [
+        "activate",
+        "operate",
+        "interact"
+      ],
+      "id": "generator_switch",
+      "physical_properties": {},
+      "weak_points": [],
+      "discovery_clue": ""
+    },
+    "cold_storage_door": {
+      "name": "Heavy Insulated Cold-Storage Door",
+      "location_id": "cold_storage",
+      "description": "A heavy sliding insulated door with an inside latch. Secure it from within to seal the walk-in cold room; the only exits will remain blocked until you open it.",
+      "object_type": "barrier",
+      "aliases": [
+        "cold-storage door",
+        "cold storage door",
+        "insulated door",
+        "heavy door",
+        "walk-in door"
+      ],
+      "material": "steel",
+      "condition": "open",
+      "resistance": 4,
+      "tool_strength": 0,
+      "durability": 100,
+      "affordances": [
+        "close",
+        "secure",
+        "barricade",
+        "open",
+        "interact"
+      ],
+      "physical_properties": {
+        "sealable_from_inside": true,
+        "unblocks_connections": [
+          "cold_storage::commercial_kitchen",
+          "cold_storage::service_corridor"
+        ]
+      },
+      "id": "cold_storage_door",
+      "weak_points": [],
+      "discovery_clue": ""
+    }
+  },
+  "npcs": {
+    "dave": {
+      "name": "Dave",
+      "location_id": "reception",
+      "description": "A middle-aged resort guest wearing a polo shirt and a lanyard. Dave claims to be a zombie-survival expert because he has watched hundreds of zombie films. He is injured, confident and occasionally useful by accident.",
+      "help_time_seconds": 45,
+      "help_stamina_cost": 5,
+      "knowledge": [
+        "The security office has an emergency radio and a service gate keycard may be stored there.",
+        "The roof has a helicopter landing pad."
+      ],
+      "motivations": [
+        "prove he is useful",
+        "stay alive",
+        "avoid admitting he is wrong"
+      ],
+      "personality": "overconfident but well-meaning",
+      "route_guidance_destination": "security_office",
+      "id": "dave"
+    },
+    "maya": {
+      "name": "Maya",
+      "location_id": "pool_deck",
+      "description": "A resourceful resort lifeguard who knows the service corridors and emergency equipment. She is injured but alert and practical.",
+      "help_time_seconds": 45,
+      "help_stamina_cost": 4,
+      "knowledge": [
+        "The service corridor connects the pool, kitchen, garage and security office.",
+        "There is an emergency helipad on the roof."
+      ],
+      "motivations": [
+        "get guests to safety",
+        "find the emergency radio",
+        "keep people calm"
+      ],
+      "personality": "practical and calm",
+      "route_guidance_destination": "service_corridor",
+      "id": "maya"
+    }
+  },
+  "recipes": {},
+  "action_costs": {
+    "inspect_seconds": 12,
+    "search_seconds": 25,
+    "move_seconds": 35,
+    "run_seconds": 25,
+    "run_stamina": 10,
+    "walk_stamina": 2,
+    "use_item_seconds": 15,
+    "interact_seconds": 20,
+    "rest_seconds": 60,
+    "rest_stamina_recovery": 20,
+    "wait_default_seconds": 30,
+    "wait_stamina_cost": 0,
+    "force_stamina_cost": 14,
+    "improvised_seconds": 35
+  },
+  "scoring": {
+    "successful_rescue": 50,
+    "health_max_points": 15,
+    "time_max_points": 10,
+    "resource_max_points": 10,
+    "npc_rescue_points": 10,
+    "optional_objective_points": 5,
+    "max_death_score": 49,
+    "target_time_seconds": 21600
+  }
+}

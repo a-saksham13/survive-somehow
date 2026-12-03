@@ -1,0 +1,1267 @@
+{
+  "id": "sinking_cruise_ship",
+  "version": 1,
+  "title": "The Last Voyage",
+  "category": "disaster",
+  "chaos_level": 4,
+  "description": "An explosion has damaged a luxury cruise ship. Navigate the failing vessel and find a way to survive.",
+  "intro": "An explosion tears through the MV Meridian. Power fails, the ship lists, and water starts entering the lower decks. Someone nearby is calling for help. Find a way off the ship.",
+  "start_time": "23:40",
+  "start_location": "lower_service_corridor",
+  "initial_health": 100,
+  "initial_stamina": 100,
+  "initial_inventory": [
+    "smartphone",
+    "flashlight"
+  ],
+  "locations": {
+    "lower_service_corridor": {
+      "id": "lower_service_corridor",
+      "name": "Lower Service Corridor",
+      "description": "A narrow service passage with scattered debris and a flickering emergency light. A sign points towards Stairwell B. A maintenance workshop is nearby.",
+      "connections": [
+        "maintenance_workshop",
+        "service_stairwell_b"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "jammed_service_door"
+      ],
+      "player_hint": "Emergency strips stutter overhead. Loose luggage scrapes along the wall whenever the ship rolls.",
+      "features": [
+        {
+          "id": "corridor_debris",
+          "name": "Scattered Debris",
+          "aliases": [
+            "debris",
+            "loose metal"
+          ],
+          "description": "Bent panels and loose fittings litter the floor.",
+          "material": "steel",
+          "condition": "scattered",
+          "resistance": 2,
+          "affordances": [
+            "move",
+            "throw",
+            "cover",
+            "strike"
+          ],
+          "weak_points": [],
+          "physical_properties": {
+            "mass_kg": 4
+          },
+          "tool_strength": 3,
+          "durability": 100
+        },
+        {
+          "id": "service_panel",
+          "name": "Service Panel",
+          "aliases": [
+            "electrical panel",
+            "panel"
+          ],
+          "description": "A dented service panel with exposed fasteners.",
+          "material": "steel and wiring",
+          "condition": "damaged",
+          "resistance": 4,
+          "affordances": [
+            "open",
+            "manipulate",
+            "apply_force",
+            "inspect"
+          ],
+          "weak_points": [
+            "fasteners"
+          ],
+          "physical_properties": {
+            "electrical": true
+          },
+          "tool_strength": 0,
+          "durability": 100
+        },
+        {
+          "id": "bulkhead_seam",
+          "name": "Damaged Bulkhead Seam",
+          "aliases": [
+            "seam",
+            "bulkhead",
+            "crack"
+          ],
+          "description": "A narrow split is opening along the bulkhead joint.",
+          "material": "steel",
+          "condition": "failing",
+          "resistance": 8,
+          "affordances": [
+            "inspect",
+            "seal",
+            "block"
+          ],
+          "weak_points": [
+            "split joint"
+          ],
+          "physical_properties": {
+            "under_pressure": true
+          },
+          "tool_strength": 0,
+          "durability": 100
+        }
+      ]
+    },
+    "maintenance_workshop": {
+      "id": "maintenance_workshop",
+      "name": "Maintenance Workshop",
+      "description": "A cramped workshop containing tool cabinets, emergency supplies and a partially collapsed storage rack.",
+      "connections": [
+        "lower_service_corridor",
+        "maintenance_access_shaft"
+      ],
+      "searchable_items": [
+        "pry_bar",
+        "rope",
+        "first_aid_kit",
+        "emergency_flare",
+        "sealed_canisters"
+      ],
+      "object_ids": [],
+      "player_hint": "A work lamp swings above scarred benches. Tools chatter in a drawer with every deep groan of the hull.",
+      "features": [
+        {
+          "id": "workbench",
+          "name": "Steel Workbench",
+          "aliases": [
+            "bench",
+            "work bench"
+          ],
+          "description": "A heavy workbench bolted to the deck.",
+          "material": "steel",
+          "condition": "stable",
+          "resistance": 8,
+          "affordances": [
+            "cover",
+            "anchor",
+            "climb",
+            "move"
+          ],
+          "weak_points": [],
+          "physical_properties": {
+            "mass_kg": 90,
+            "anchored": true
+          },
+          "tool_strength": 0,
+          "durability": 100
+        },
+        {
+          "id": "storage_rack",
+          "name": "Storage Rack",
+          "aliases": [
+            "rack",
+            "shelves"
+          ],
+          "description": "A tall rack loaded unevenly with equipment.",
+          "material": "steel",
+          "condition": "unstable",
+          "resistance": 5,
+          "affordances": [
+            "manipulate",
+            "apply_force",
+            "cover",
+            "climb"
+          ],
+          "weak_points": [
+            "lower support"
+          ],
+          "physical_properties": {
+            "mass_kg": 35
+          },
+          "tool_strength": 0,
+          "durability": 100
+        },
+        {
+          "id": "tool_cabinet",
+          "name": "Tool Cabinet",
+          "aliases": [
+            "cabinet",
+            "tool locker"
+          ],
+          "description": "A dented cabinet with a loose door.",
+          "material": "steel",
+          "condition": "closed",
+          "resistance": 3,
+          "affordances": [
+            "open",
+            "manipulate",
+            "apply_force"
+          ],
+          "weak_points": [
+            "latch"
+          ],
+          "physical_properties": {
+            "contents_hidden": true
+          },
+          "tool_strength": 0,
+          "durability": 100
+        },
+        {
+          "id": "loose_chair",
+          "name": "Loose Workshop Chair",
+          "aliases": [
+            "chair",
+            "metal chair"
+          ],
+          "description": "A light metal chair lies beside the workbench.",
+          "material": "steel tubing",
+          "condition": "intact",
+          "resistance": 2,
+          "affordances": [
+            "lift",
+            "throw",
+            "strike",
+            "brace"
+          ],
+          "weak_points": [],
+          "physical_properties": {
+            "mass_kg": 3
+          },
+          "tool_strength": 3,
+          "durability": 100
+        },
+        {
+          "id": "sealed_canister_stack",
+          "name": "Sealed Canister Stack",
+          "aliases": [
+            "canisters",
+            "plastic canisters",
+            "sealed containers"
+          ],
+          "description": "A pair of empty plastic canisters are wedged behind a lower shelf. They look watertight.",
+          "material": "plastic",
+          "condition": "intact",
+          "resistance": 1,
+          "tool_strength": 0,
+          "durability": 90,
+          "affordances": [
+            "take",
+            "craft",
+            "float",
+            "tie"
+          ],
+          "weak_points": [],
+          "physical_properties": {
+            "item_id": "sealed_canisters",
+            "buoyant": true,
+            "capacity_kg": 35
+          },
+          "discovery_clue": "The canisters are sealed and buoyant. With rope, they could be lashed into a crude float.",
+          "hidden": true
+        }
+      ]
+    },
+    "service_stairwell_b": {
+      "id": "service_stairwell_b",
+      "name": "Service Stairwell B",
+      "description": "A steel stairwell connecting the lower decks to the passenger areas and lifeboat deck. The steps are wet and the handrail is loose.",
+      "connections": [
+        "lower_service_corridor",
+        "central_atrium",
+        "lifeboat_deck"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "player_hint": "Steel steps twist upward into emergency red. The loose handrail shivers beneath your palm.",
+      "features": [
+        {
+          "id": "stair_handrail",
+          "name": "Loose Handrail",
+          "aliases": [
+            "handrail",
+            "railing"
+          ],
+          "description": "A handrail has pulled partly free from the wall.",
+          "material": "steel",
+          "condition": "loose",
+          "resistance": 4,
+          "affordances": [
+            "hold",
+            "tie",
+            "climb",
+            "apply_force"
+          ],
+          "weak_points": [
+            "wall anchors"
+          ],
+          "physical_properties": {
+            "supports_weight_kg": 45
+          },
+          "tool_strength": 0,
+          "durability": 100
+        }
+      ]
+    },
+    "central_atrium": {
+      "id": "central_atrium",
+      "name": "Central Atrium",
+      "description": "A tall passenger atrium. Some ceiling panels have fallen, and frightened passengers are moving towards the evacuation signs.",
+      "connections": [
+        "service_stairwell_b",
+        "bridge",
+        "lifeboat_deck"
+      ],
+      "searchable_items": [],
+      "object_ids": [],
+      "player_hint": "A glass ceiling looms in the dark. Broken display panels blink above luggage sliding across the polished floor.",
+      "features": [
+        {
+          "id": "display_case",
+          "name": "Broken Display Case",
+          "aliases": [
+            "glass case",
+            "display case",
+            "glass"
+          ],
+          "description": "A cracked glass display case lies beside an overturned bench.",
+          "material": "tempered glass and wood",
+          "condition": "broken",
+          "resistance": 1,
+          "affordances": [
+            "search",
+            "take",
+            "cover"
+          ],
+          "weak_points": [
+            "glass edges"
+          ],
+          "physical_properties": {
+            "sharp_edges": true
+          },
+          "tool_strength": 0,
+          "durability": 100
+        },
+        {
+          "id": "overturned_bench",
+          "name": "Overturned Bench",
+          "aliases": [
+            "bench",
+            "wooden bench"
+          ],
+          "description": "A heavy bench has slid against the wall.",
+          "material": "wood and steel",
+          "condition": "overturned",
+          "resistance": 5,
+          "affordances": [
+            "move",
+            "cover",
+            "brace",
+            "throw"
+          ],
+          "weak_points": [],
+          "physical_properties": {
+            "mass_kg": 28
+          },
+          "tool_strength": 5,
+          "durability": 100
+        },
+        {
+          "id": "glass_skylight",
+          "name": "Glass Ceiling Skylight",
+          "aliases": [
+            "glass ceiling",
+            "skylight",
+            "ceiling glass",
+            "atrium roof",
+            "glass roof"
+          ],
+          "description": "A high, reinforced glass skylight spans the atrium roof. Metal framing surrounds each pane.",
+          "material": "reinforced glass and metal frame",
+          "condition": "intact",
+          "resistance": 6,
+          "tool_strength": 0,
+          "durability": 100,
+          "affordances": [
+            "inspect",
+            "strike",
+            "break",
+            "climb"
+          ],
+          "weak_points": [
+            "metal frame joints",
+            "pane edges"
+          ],
+          "physical_properties": {
+            "height_m": 5.5,
+            "overhead": true,
+            "fragile_material": true,
+            "opens_to": "upper_open_deck"
+          },
+          "discovery_clue": "The skylight is high overhead. A heavy object or a strong strike might crack a pane, but broken glass could fall into the atrium.",
+          "hidden": false
+        }
+      ]
+    },
+    "lifeboat_deck": {
+      "id": "lifeboat_deck",
+      "name": "Lifeboat Deck",
+      "description": "The exposed evacuation deck. Lifeboats line the rail, but the deck is crowded and the ship's tilt makes movement difficult.",
+      "connections": [
+        "service_stairwell_b",
+        "central_atrium",
+        "upper_open_deck"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "lifeboat_controls"
+      ],
+      "player_hint": "Orange canvas snaps against the rail. Heavy davits creak over the waiting boats as the deck tilts.",
+      "features": [
+        {
+          "id": "life_ring",
+          "name": "Emergency Life Ring",
+          "aliases": [
+            "life ring",
+            "lifebuoy",
+            "lifesaver"
+          ],
+          "description": "A buoyant ring hangs from a weathered bracket.",
+          "material": "foam and rope",
+          "condition": "intact",
+          "resistance": 1,
+          "affordances": [
+            "float",
+            "rescue",
+            "throw",
+            "wear"
+          ],
+          "weak_points": [],
+          "physical_properties": {
+            "buoyant": true,
+            "single_use": false
+          },
+          "tool_strength": 0,
+          "durability": 100
+        }
+      ]
+    },
+    "bridge": {
+      "id": "bridge",
+      "name": "Bridge",
+      "description": "The ship's bridge. Several consoles are dark, but an emergency distress radio appears intact.",
+      "connections": [
+        "central_atrium",
+        "upper_open_deck"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "distress_radio"
+      ],
+      "player_hint": "Dark consoles blink out of rhythm. A loose headset taps against the navigation desk with each lurch.",
+      "features": [
+        {
+          "id": "bridge_window",
+          "name": "Bridge Window",
+          "aliases": [
+            "window",
+            "glass window"
+          ],
+          "description": "A wide reinforced window looks out over the black water.",
+          "material": "laminated glass",
+          "condition": "intact",
+          "resistance": 7,
+          "affordances": [
+            "observe",
+            "break",
+            "signal"
+          ],
+          "weak_points": [
+            "frame"
+          ],
+          "physical_properties": {
+            "reinforced": true
+          },
+          "tool_strength": 0,
+          "durability": 100
+        },
+        {
+          "id": "captain_chair",
+          "name": "Captain Chair",
+          "aliases": [
+            "chair",
+            "seat"
+          ],
+          "description": "A heavy swivel chair is loose from its mount.",
+          "material": "metal and vinyl",
+          "condition": "loose",
+          "resistance": 3,
+          "affordances": [
+            "lift",
+            "throw",
+            "brace"
+          ],
+          "weak_points": [
+            "mount"
+          ],
+          "physical_properties": {
+            "mass_kg": 18
+          },
+          "tool_strength": 5,
+          "durability": 100
+        },
+        {
+          "id": "console_bank",
+          "name": "Control Console Bank",
+          "aliases": [
+            "console",
+            "control panel",
+            "controls"
+          ],
+          "description": "Several consoles are dark; one status display still glows.",
+          "material": "electronics and metal",
+          "condition": "partially powered",
+          "resistance": 5,
+          "affordances": [
+            "inspect",
+            "operate",
+            "communicate",
+            "manipulate"
+          ],
+          "weak_points": [
+            "main breaker"
+          ],
+          "physical_properties": {
+            "powered": false
+          },
+          "tool_strength": 0,
+          "durability": 100
+        }
+      ]
+    },
+    "upper_open_deck": {
+      "id": "upper_open_deck",
+      "name": "Upper Open Deck",
+      "description": "An exposed upper deck battered by wind and rain. It is a possible rendezvous point for rescue crews.",
+      "connections": [
+        "lifeboat_deck",
+        "bridge",
+        "maintenance_access_shaft"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "rescue_rendezvous_point"
+      ],
+      "player_hint": "Rain needles the open deck. Searchlights sweep across a black sea beyond the rail.",
+      "features": [
+        {
+          "id": "deck_railing",
+          "name": "Outer Deck Railing",
+          "aliases": [
+            "railing",
+            "rail"
+          ],
+          "description": "A waist-high steel rail borders the open sea.",
+          "material": "steel",
+          "condition": "intact",
+          "resistance": 6,
+          "affordances": [
+            "tie",
+            "anchor",
+            "climb",
+            "lean"
+          ],
+          "weak_points": [
+            "base mounts"
+          ],
+          "physical_properties": {
+            "height_m": 1.1
+          },
+          "tool_strength": 0,
+          "durability": 100
+        }
+      ]
+    },
+    "maintenance_access_shaft": {
+      "id": "maintenance_access_shaft",
+      "name": "Maintenance Access Shaft",
+      "description": "A vertical maintenance shaft with a fixed ladder leading towards the upper deck. The shaft is narrow and difficult to climb.",
+      "connections": [
+        "maintenance_workshop",
+        "upper_open_deck"
+      ],
+      "searchable_items": [],
+      "object_ids": [
+        "maintenance_ladder"
+      ],
+      "player_hint": "Hot metal stings the air. A fixed ladder rattles somewhere in the darkness overhead.",
+      "features": [
+        {
+          "id": "shaft_cable",
+          "name": "Maintenance Cable",
+          "aliases": [
+            "cable",
+            "loose cable"
+          ],
+          "description": "A thick cable runs beside the ladder and disappears into the deck above.",
+          "material": "steel braided cable",
+          "condition": "taut",
+          "resistance": 7,
+          "affordances": [
+            "tie",
+            "anchor",
+            "pull",
+            "climb"
+          ],
+          "weak_points": [],
+          "physical_properties": {
+            "supports_weight_kg": 70
+          },
+          "tool_strength": 0,
+          "durability": 100
+        }
+      ]
+    }
+  },
+  "items": {
+    "smartphone": {
+      "id": "smartphone",
+      "name": "Smartphone",
+      "description": "A phone with 23% battery. Signal is unreliable inside the ship.",
+      "consumable": false,
+      "tags": [
+        "communication",
+        "light"
+      ],
+      "aliases": [
+        "phone",
+        "mobile",
+        "cellphone"
+      ],
+      "material": "glass and aluminium",
+      "weight_class": "light",
+      "durability": 70,
+      "tool_strength": 1,
+      "affordances": [
+        "communicate",
+        "signal",
+        "illuminate"
+      ],
+      "physical_properties": {
+        "battery_percent": 23,
+        "water_resistant": false
+      }
+    },
+    "flashlight": {
+      "id": "flashlight",
+      "name": "Pocket Flashlight",
+      "description": "A small flashlight with a working battery.",
+      "consumable": false,
+      "tags": [
+        "light"
+      ],
+      "aliases": [
+        "torch",
+        "pocket torch"
+      ],
+      "material": "plastic and aluminium",
+      "weight_class": "light",
+      "durability": 65,
+      "tool_strength": 2,
+      "affordances": [
+        "illuminate",
+        "strike",
+        "signal"
+      ],
+      "physical_properties": {
+        "battery_working": true
+      }
+    },
+    "pry_bar": {
+      "id": "pry_bar",
+      "name": "Pry Bar",
+      "description": "A sturdy steel pry bar useful for forcing jammed mechanisms.",
+      "consumable": false,
+      "tags": [
+        "tool",
+        "force"
+      ],
+      "aliases": [
+        "crowbar",
+        "steel bar"
+      ],
+      "material": "steel",
+      "weight_class": "medium",
+      "durability": 95,
+      "tool_strength": 9,
+      "affordances": [
+        "pry",
+        "apply_force",
+        "lever",
+        "strike"
+      ],
+      "physical_properties": {
+        "length_cm": 45
+      }
+    },
+    "rope": {
+      "id": "rope",
+      "name": "Utility Rope",
+      "description": "A length of utility rope that can secure a difficult climb.",
+      "consumable": false,
+      "tags": [
+        "tool",
+        "climbing"
+      ],
+      "aliases": [
+        "utility rope",
+        "line"
+      ],
+      "material": "nylon",
+      "weight_class": "light",
+      "durability": 85,
+      "tool_strength": 4,
+      "affordances": [
+        "tie",
+        "climb",
+        "secure",
+        "tow"
+      ],
+      "physical_properties": {
+        "length_m": 8
+      }
+    },
+    "first_aid_kit": {
+      "id": "first_aid_kit",
+      "name": "First-Aid Kit",
+      "description": "A compact emergency kit containing basic bandages and dressings.",
+      "consumable": true,
+      "tags": [
+        "medical"
+      ],
+      "aliases": [
+        "medical kit",
+        "first aid"
+      ],
+      "material": "fabric and plastic",
+      "weight_class": "light",
+      "durability": 100,
+      "tool_strength": 0,
+      "affordances": [
+        "treat",
+        "medical"
+      ],
+      "physical_properties": {
+        "uses": 1
+      }
+    },
+    "emergency_flare": {
+      "id": "emergency_flare",
+      "name": "Emergency Flare",
+      "description": "A marine distress flare visible from a considerable distance.",
+      "consumable": true,
+      "tags": [
+        "signal",
+        "rescue"
+      ],
+      "aliases": [
+        "flare",
+        "distress flare"
+      ],
+      "material": "pyrotechnic",
+      "weight_class": "light",
+      "durability": 100,
+      "tool_strength": 0,
+      "affordances": [
+        "signal",
+        "illuminate"
+      ],
+      "physical_properties": {
+        "single_use": true,
+        "visible_distance_km": 8
+      }
+    },
+    "sealed_canisters": {
+      "id": "sealed_canisters",
+      "name": "Pair of Sealed Canisters",
+      "description": "Two empty, sealed plastic canisters that can provide buoyancy when secured together.",
+      "consumable": false,
+      "tags": [
+        "buoyant",
+        "crafting_material"
+      ],
+      "aliases": [
+        "canisters",
+        "plastic canisters",
+        "sealed containers"
+      ],
+      "material": "plastic",
+      "weight_class": "light",
+      "durability": 90,
+      "tool_strength": 0,
+      "affordances": [
+        "float",
+        "craft",
+        "tie"
+      ],
+      "physical_properties": {
+        "buoyant": true,
+        "capacity_kg": 35
+      }
+    },
+    "makeshift_floatation_bundle": {
+      "id": "makeshift_floatation_bundle",
+      "name": "Makeshift Floatation Bundle",
+      "description": "A pair of sealed canisters lashed together with rope. It provides limited buoyancy.",
+      "consumable": false,
+      "tags": [
+        "flotation",
+        "crafted"
+      ],
+      "aliases": [
+        "makeshift float",
+        "floatation bundle",
+        "improvised float"
+      ],
+      "material": "plastic and nylon",
+      "weight_class": "medium",
+      "durability": 75,
+      "tool_strength": 0,
+      "affordances": [
+        "float",
+        "rescue"
+      ],
+      "physical_properties": {
+        "buoyant": true,
+        "capacity_kg": 45,
+        "crafted": true
+      }
+    }
+  },
+  "objects": {
+    "jammed_service_door": {
+      "id": "jammed_service_door",
+      "name": "Jammed Service Door",
+      "location_id": "lower_service_corridor",
+      "description": "A damaged service door that could be forced with a sturdy tool. Beyond it is a shortcut towards the central atrium.",
+      "object_type": "obstacle",
+      "aliases": [
+        "door",
+        "service door",
+        "jammed door"
+      ],
+      "material": "reinforced steel",
+      "condition": "jammed",
+      "resistance": 7,
+      "affordances": [
+        "manipulate",
+        "apply_force",
+        "pry",
+        "strike"
+      ],
+      "weak_points": [
+        "bent latch",
+        "hinges"
+      ],
+      "physical_properties": {
+        "opens_to": "central_atrium"
+      },
+      "discovery_clue": "The latch is bent into the frame; a sturdy pry bar might shift it."
+    },
+    "lifeboat_controls": {
+      "id": "lifeboat_controls",
+      "name": "Lifeboat Launch Controls",
+      "location_id": "lifeboat_deck",
+      "description": "Manual launch controls for the nearest available lifeboat.",
+      "object_type": "escape",
+      "aliases": [
+        "launch controls",
+        "lifeboat mechanism",
+        "release handle",
+        "lifeboat",
+        "nearest lifeboat",
+        "lifeboat launch"
+      ],
+      "material": "steel and mechanical linkage",
+      "condition": "stiff",
+      "resistance": 4,
+      "affordances": [
+        "manipulate",
+        "operate",
+        "launch"
+      ],
+      "weak_points": [
+        "manual release handle"
+      ],
+      "physical_properties": {
+        "requires_location": "lifeboat_deck"
+      },
+      "discovery_clue": "The release handle is stiff under load. It may catch before travelling through its full arc."
+    },
+    "distress_radio": {
+      "id": "distress_radio",
+      "name": "Emergency Distress Radio",
+      "location_id": "bridge",
+      "description": "A working emergency radio connected to the ship's distress system.",
+      "object_type": "communication",
+      "aliases": [
+        "radio",
+        "emergency radio",
+        "distress set"
+      ],
+      "material": "electrical equipment",
+      "condition": "working",
+      "resistance": 1,
+      "affordances": [
+        "communicate",
+        "signal",
+        "operate"
+      ],
+      "weak_points": [
+        "transmit switch"
+      ],
+      "physical_properties": {
+        "working": true
+      },
+      "discovery_clue": "A green carrier light is steady. The transmit switch is still live; a call from this set will enter the ship's distress system."
+    },
+    "maintenance_ladder": {
+      "id": "maintenance_ladder",
+      "name": "Maintenance Ladder",
+      "location_id": "maintenance_access_shaft",
+      "description": "A fixed ladder connecting the maintenance shaft to the upper deck.",
+      "object_type": "route",
+      "aliases": [
+        "ladder",
+        "fixed ladder"
+      ],
+      "material": "steel",
+      "condition": "usable",
+      "resistance": 3,
+      "affordances": [
+        "climb",
+        "tie",
+        "secure",
+        "traverse"
+      ],
+      "weak_points": [
+        "loose upper bracket"
+      ],
+      "physical_properties": {
+        "height_m": 4
+      },
+      "discovery_clue": "Several bolts tremble in their sockets. A rope secured around the ladder could steady the climb."
+    },
+    "rescue_rendezvous_point": {
+      "id": "rescue_rendezvous_point",
+      "name": "Rescue Rendezvous Point",
+      "location_id": "upper_open_deck",
+      "description": "An exposed area with a clear view of the surrounding ocean.",
+      "object_type": "escape",
+      "aliases": [
+        "rendezvous point",
+        "exposed deck",
+        "rescue point"
+      ],
+      "material": "open deck",
+      "condition": "exposed",
+      "resistance": 0,
+      "affordances": [
+        "signal",
+        "communicate",
+        "observe"
+      ],
+      "weak_points": [],
+      "physical_properties": {
+        "line_of_sight": "open_sea"
+      },
+      "discovery_clue": "A faded white ring marks the clearest line over the rail. A flare or phone SOS sent from this exposed spot may reach rescuers; after signalling, stay where you can be seen."
+    }
+  },
+  "npcs": {
+    "mara": {
+      "id": "mara",
+      "name": "Mara",
+      "location_id": "maintenance_workshop",
+      "description": "An injured ship engineer who knows the maintenance layout.",
+      "help_time_seconds": 75,
+      "help_stamina_cost": 10,
+      "knowledge": [
+        "the alternate escape route is the maintenance access shaft behind the workshop workbenches",
+        "the maintenance ladder reaches the upper open deck",
+        "the passenger stairwell may flood sooner than the maintenance route"
+      ],
+      "motivations": [
+        "survive",
+        "avoid leaving injured crew behind"
+      ],
+      "personality": "practical, frightened, knowledgeable about maintenance routes",
+      "route_guidance_destination": "maintenance_access_shaft"
+    }
+  },
+  "hazard_phases": [
+    {
+      "at_seconds": 180,
+      "events": [
+        "The ship shudders as more compartments begin taking on water.",
+        "Emergency lighting becomes less reliable."
+      ],
+      "mechanic_updates": {
+        "ship_sinking": {
+          "tilt": 2,
+          "power_status": "unstable"
+        }
+      },
+      "environmental_hazard_updates": {
+        "flooding": {
+          "lower_service_corridor": 2,
+          "maintenance_workshop": 1,
+          "service_stairwell_b": 1,
+          "central_atrium": 1,
+          "lifeboat_deck": 0,
+          "bridge": 0,
+          "upper_open_deck": 0,
+          "maintenance_access_shaft": 0
+        },
+        "smoke": {
+          "lower_service_corridor": 1,
+          "maintenance_workshop": 1
+        }
+      }
+    },
+    {
+      "at_seconds": 360,
+      "events": [
+        "The vessel lists further to one side. Water is spreading into the passenger areas."
+      ],
+      "mechanic_updates": {
+        "ship_sinking": {
+          "tilt": 3,
+          "power_status": "failing"
+        }
+      },
+      "environmental_hazard_updates": {
+        "flooding": {
+          "lower_service_corridor": 3,
+          "maintenance_workshop": 2,
+          "service_stairwell_b": 2,
+          "central_atrium": 2,
+          "lifeboat_deck": 1,
+          "bridge": 1,
+          "upper_open_deck": 0,
+          "maintenance_access_shaft": 1
+        },
+        "smoke": {
+          "lower_service_corridor": 2,
+          "maintenance_workshop": 2,
+          "central_atrium": 1
+        }
+      }
+    },
+    {
+      "at_seconds": 540,
+      "events": [
+        "Smoke thickens in the lower sections. The ship's tilt makes climbing harder."
+      ],
+      "mechanic_updates": {
+        "ship_sinking": {
+          "tilt": 4,
+          "power_status": "emergency_only"
+        }
+      },
+      "environmental_hazard_updates": {
+        "flooding": {
+          "lower_service_corridor": 4,
+          "maintenance_workshop": 3,
+          "service_stairwell_b": 3,
+          "central_atrium": 2,
+          "lifeboat_deck": 2,
+          "bridge": 1,
+          "upper_open_deck": 0,
+          "maintenance_access_shaft": 2
+        },
+        "smoke": {
+          "lower_service_corridor": 3,
+          "maintenance_workshop": 3,
+          "service_stairwell_b": 1
+        }
+      }
+    },
+    {
+      "at_seconds": 720,
+      "block_connections": [
+        "lower_service_corridor::service_stairwell_b"
+      ],
+      "events": [
+        "A heavy impact floods the lowest corridor. The direct stairwell route is now blocked."
+      ],
+      "mechanic_updates": {
+        "ship_sinking": {
+          "tilt": 4,
+          "power_status": "emergency_only"
+        }
+      },
+      "environmental_hazard_updates": {
+        "flooding": {
+          "lower_service_corridor": 5,
+          "maintenance_workshop": 4,
+          "service_stairwell_b": 4,
+          "central_atrium": 3,
+          "lifeboat_deck": 3,
+          "bridge": 2,
+          "upper_open_deck": 1,
+          "maintenance_access_shaft": 3
+        },
+        "smoke": {
+          "lower_service_corridor": 4,
+          "maintenance_workshop": 4,
+          "service_stairwell_b": 2
+        }
+      }
+    },
+    {
+      "at_seconds": 960,
+      "block_connections": [
+        "maintenance_access_shaft::maintenance_workshop"
+      ],
+      "events": [
+        "The ship reaches a critical angle. Several lower-deck routes are no longer passable."
+      ],
+      "mechanic_updates": {
+        "ship_sinking": {
+          "tilt": 5,
+          "power_status": "emergency_only"
+        }
+      },
+      "environmental_hazard_updates": {
+        "flooding": {
+          "lower_service_corridor": 5,
+          "maintenance_workshop": 5,
+          "service_stairwell_b": 5,
+          "central_atrium": 4,
+          "lifeboat_deck": 4,
+          "bridge": 3,
+          "upper_open_deck": 1,
+          "maintenance_access_shaft": 4
+        },
+        "smoke": {
+          "lower_service_corridor": 5,
+          "maintenance_workshop": 5,
+          "service_stairwell_b": 3,
+          "central_atrium": 2,
+          "bridge": 1
+        }
+      }
+    }
+  ],
+  "action_costs": {
+    "inspect_seconds": 15,
+    "search_seconds": 30,
+    "move_seconds": 45,
+    "run_seconds": 30,
+    "run_stamina": 12,
+    "walk_stamina": 3,
+    "use_item_seconds": 20,
+    "interact_seconds": 30,
+    "rest_seconds": 60,
+    "rest_stamina_recovery": 25,
+    "wait_default_seconds": 30,
+    "wait_stamina_cost": 0,
+    "force_stamina_cost": 15,
+    "improvised_seconds": 45
+  },
+  "scoring": {
+    "successful_rescue": 50,
+    "health_max_points": 15,
+    "time_max_points": 10,
+    "resource_max_points": 10,
+    "npc_rescue_points": 10,
+    "optional_objective_points": 5,
+    "max_death_score": 49,
+    "target_time_seconds": 720
+  },
+  "recipes": {
+    "makeshift_floatation_bundle": {
+      "id": "makeshift_floatation_bundle",
+      "name": "Makeshift Floatation Bundle",
+      "ingredients": [
+        "rope",
+        "sealed_canisters"
+      ],
+      "allowed_locations": [
+        "maintenance_workshop",
+        "lifeboat_deck"
+      ],
+      "output_item_id": "makeshift_floatation_bundle",
+      "description": "Lash the sealed canisters together with the utility rope to make a crude float.",
+      "time_seconds": 75,
+      "stamina_cost": 14
+    }
+  },
+  "mechanics": {
+    "ship_sinking": {
+      "initial_state": {
+        "tilt": 1,
+        "power_status": "intermittent",
+        "lifeboats_available": true,
+        "rescue_signal_sent": false,
+        "rescue_available_at": null
+      },
+      "rescue_delay_seconds": 120,
+      "flare_rescue_delay_seconds": 60,
+      "ids": {
+        "objects": {
+          "distress_radio": "distress_radio",
+          "lifeboat_controls": "lifeboat_controls",
+          "jammed_door": "jammed_service_door",
+          "maintenance_ladder": "maintenance_ladder",
+          "rendezvous_point": "rescue_rendezvous_point"
+        },
+        "items": {
+          "smartphone": "smartphone",
+          "pry_bar": "pry_bar",
+          "rope": "rope",
+          "emergency_flare": "emergency_flare"
+        },
+        "locations": {
+          "bridge": "bridge",
+          "maintenance_shaft": "maintenance_access_shaft",
+          "lifeboat_deck": "lifeboat_deck",
+          "upper_open_deck": "upper_open_deck",
+          "lower_corridor": "lower_service_corridor",
+          "central_atrium": "central_atrium"
+        }
+      },
+      "hazard_ids": {
+        "water": "flooding",
+        "smoke": "smoke"
+      },
+      "location_sets": {
+        "open_water_access": [
+          "upper_open_deck",
+          "lifeboat_deck"
+        ],
+        "alternative_route_discovery": [
+          "maintenance_access_shaft",
+          "upper_open_deck"
+        ]
+      }
+    }
+  },
+  "initial_environmental_hazards": {
+    "flooding": {
+      "lower_service_corridor": 1,
+      "maintenance_workshop": 0,
+      "service_stairwell_b": 0,
+      "central_atrium": 0,
+      "lifeboat_deck": 0,
+      "bridge": 0,
+      "upper_open_deck": 0,
+      "maintenance_access_shaft": 0
+    },
+    "smoke": {
+      "lower_service_corridor": 0,
+      "maintenance_workshop": 0,
+      "service_stairwell_b": 0,
+      "central_atrium": 0,
+      "lifeboat_deck": 0,
+      "bridge": 0,
+      "upper_open_deck": 0,
+      "maintenance_access_shaft": 0
+    }
+  }
+}

@@ -1,0 +1,3 @@
+pydantic>=2.7,<3.0
+
+# Install optional API gameplay dependencies with: pip install -e ".[ai]"

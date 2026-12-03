@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "sinking_cruise_ship",
+  "version": 1,
+  "title": "The Last Voyage",
+  "category": "disaster",
+  "description": "An explosion has damaged a luxury cruise ship. Navigate the failing vessel and find a way to survive.",
+  "content_file": "scenario.json",
+  "simulation_policies_file": "simulation_policies.json",
+  "mechanics": ["ship_sinking"],
+  "tags": ["shipwreck", "evacuation", "rescue", "disaster"]
+}

@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "policies": [
+    {
+      "id": "quiet_service_gate_escape",
+      "description": "Search the security office, collect the keycard, and escape through the service gate.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "resort_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "security_office"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "move",
+          "destination_id": "service_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "parking_lot"
+        },
+        {
+          "type": "move",
+          "destination_id": "service_road"
+        },
+        {
+          "type": "interact",
+          "target_id": "service_gate"
+        }
+      ]
+    },
+    {
+      "id": "golf_cart_pool_disaster",
+      "description": "Drive Golf Cart 07 onto the pool deck, then remain in the exposed area long enough to test escalating horde pressure, infection and the eventual death report.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "resort_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "security_office"
+        },
+        {
+          "type": "move",
+          "destination_id": "service_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "golf_cart_garage"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "interact",
+          "target_id": "golf_cart"
+        },
+        {
+          "type": "move",
+          "destination_id": "golf_course",
+          "approach": "drive"
+        },
+        {
+          "type": "move",
+          "destination_id": "pool_deck",
+          "approach": "drive"
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "rooftop_helicopter_rescue",
+      "description": "Reach the rooftop, signal for a helicopter and wait through the difficulty-scaled arrival window.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "resort_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "security_office"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "move",
+          "destination_id": "rooftop_stairs"
+        },
+        {
+          "type": "move",
+          "destination_id": "rooftop_helipad"
+        },
+        {
+          "type": "interact",
+          "target_id": "roof_beacon"
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "eat_the_blue_mushroom",
+      "description": "Search the maintenance shed and eat the unidentified blue mushroom.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "resort_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "security_office"
+        },
+        {
+          "type": "move",
+          "destination_id": "service_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "maintenance_shed"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "use_item",
+          "item_id": "blue_mushroom"
+        }
+      ]
+    },
+    {
+      "id": "temporary_cold_storage_barricade",
+      "description": "Collect the service keycard, use the cold-storage room as a temporary barricade, then leave before the door frame fails and escape through the service gate.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "resort_lobby"
+        },
+        {
+          "type": "move",
+          "destination_id": "security_office"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "move",
+          "destination_id": "service_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "commercial_kitchen"
+        },
+        {
+          "type": "move",
+          "destination_id": "cold_storage"
+        },
+        {
+          "type": "interact",
+          "target_id": "cold_storage_door"
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "interact",
+          "target_id": "cold_storage_door"
+        },
+        {
+          "type": "move",
+          "destination_id": "commercial_kitchen"
+        },
+        {
+          "type": "move",
+          "destination_id": "service_corridor"
+        },
+        {
+          "type": "move",
+          "destination_id": "parking_lot"
+        },
+        {
+          "type": "move",
+          "destination_id": "service_road"
+        },
+        {
+          "type": "interact",
+          "target_id": "service_gate"
+        }
+      ]
+    },
+    {
+      "id": "wait_in_reception_during_outbreak",
+      "description": "Stay in Reception for up to the full six-hour evacuation window without seeking shelter, testing whether outbreak waves create a meaningful escalating threat on every difficulty.",
+      "actions": [
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        }
+      ]
+    }
+  ]
+}

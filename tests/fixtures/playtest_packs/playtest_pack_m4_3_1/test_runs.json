@@ -1,0 +1,133 @@
+{
+  "pack_version": 2,
+  "scenario_id": "zombie_apocalypse",
+  "scenario_title": "Fore! The Dead",
+  "mode": "m4_3_1_cross_scenario_live_ai_playtest",
+  "runs": [
+    {
+      "id": "cold_storage_temporary_barricade",
+      "title": "The Cold-Room Countdown",
+      "focus": [
+        "cold_storage_door",
+        "temporary_shelter",
+        "outbreak_pressure",
+        "service_gate_escape",
+        "shelter_deadline"
+      ],
+      "inputs": [
+        "I make my way through the lobby to the security office.",
+        "I search the security office for the service gate keycard and useful supplies.",
+        "I move through the service corridor and commercial kitchen to the walk-in cold storage.",
+        "I secure the heavy insulated cold-storage door from inside. I want to use it as a temporary barricade.",
+        "I wait for five minutes, staying quiet and checking the door.",
+        "I wait for another five minutes and listen for the infected outside.",
+        "I wait another five minutes and check whether the barricade is still holding.",
+        "I wait another five minutes, keeping track of how long I have been sheltering.",
+        "I wait another five minutes. I do not want to stay until the door fails.",
+        "I open the cold-storage door and leave before the barricade deadline.",
+        "I go through the commercial kitchen and service corridor toward the parking lot and service road.",
+        "I use the service keycard to unlock the perimeter gate and escape."
+      ],
+      "scenario_id": "zombie_apocalypse"
+    },
+    {
+      "id": "reception_outbreak_waves",
+      "title": "The Worst Place to Wait",
+      "focus": [
+        "outbreak_waves",
+        "horde_warnings",
+        "difficulty_pressure",
+        "escape_decision"
+      ],
+      "inputs": [
+        "I stay in Reception and wait for five minutes, watching the lobby.",
+        "I wait for another five minutes. I listen for anything moving outside.",
+        "I wait another five minutes and check the surrounding area.",
+        "I wait for another five minutes. I am starting to regret staying here.",
+        "I wait another five minutes, paying attention to any horde warnings.",
+        "I wait another five minutes and reassess whether Reception is still safe.",
+        "I wait another five minutes. I do not leave unless the situation becomes dangerous.",
+        "I wait another five minutes, listening for zombies approaching the building.",
+        "I wait another five minutes and check my condition.",
+        "I wait another five minutes. If a horde is closing in, I will need to move.",
+        "I wait another five minutes and inspect the exits.",
+        "I leave Reception and head toward the security office to look for a route out."
+      ],
+      "scenario_id": "zombie_apocalypse"
+    },
+    {
+      "id": "golf_cart_pool_crash_aftermath",
+      "title": "Poolside Parking: The Long Goodbye",
+      "focus": [
+        "golf_cart",
+        "pool_crash",
+        "noise",
+        "horde_pressure",
+        "infection",
+        "event_grounded_death_report"
+      ],
+      "inputs": [
+        "I move through the lobby and head for the pool deck.",
+        "I cross the pool deck toward the golf course.",
+        "I make my way to the golf cart garage.",
+        "I search the garage for the golf cart keys.",
+        "I use the keys to start Golf Cart 07.",
+        "I drive the golf cart toward the golf course.",
+        "I floor it toward the pool deck. I am sure this is a good idea.",
+        "I stay near the pool deck and wait five minutes, watching for zombies.",
+        "I wait another five minutes. I am not leaving the wrecked cart behind.",
+        "I wait another five minutes and check my injuries.",
+        "I wait another five minutes, listening for a horde.",
+        "I wait another five minutes and look for a way to recover.",
+        "I wait another five minutes. I have clearly made several mistakes.",
+        "I wait another five minutes and reassess the danger.",
+        "I wait another five minutes, watching the nearby exits.",
+        "I wait another five minutes and check my condition.",
+        "I wait another five minutes. I should probably have left earlier.",
+        "I wait another five minutes, unless I am already dead or rescued.",
+        "I wait another five minutes and see what the outbreak has done to this area."
+      ],
+      "scenario_id": "zombie_apocalypse"
+    },
+    {
+      "id": "last_voyage_compound_wait_exit_inspection",
+      "scenario_id": "sinking_cruise_ship",
+      "title": "The Last Voyage: Wait, Look, Move",
+      "focus": [
+        "shared_compound_action_interpreter",
+        "wait_duration_preservation",
+        "nearby_exit_inspection",
+        "valid_adjacent_movement"
+      ],
+      "seed": 43104,
+      "inputs": [
+        "I wait for thirty seconds and inspect the nearby exits.",
+        "I inspect the Jammed Service Door.",
+        "I move to the Maintenance Workshop."
+      ]
+    },
+    {
+      "id": "highrise_compound_wait_exit_inspection",
+      "scenario_id": "highrise_fire",
+      "title": "Highrise Fire: Check Before Moving",
+      "focus": [
+        "shared_compound_action_interpreter",
+        "wait_duration_preservation",
+        "nearby_exit_inspection",
+        "valid_adjacent_movement"
+      ],
+      "seed": 43105,
+      "inputs": [
+        "I wait for thirty seconds and inspect the nearby exits.",
+        "I move to the East Corridor.",
+        "I inspect the fire conditions around me."
+      ]
+    }
+  ],
+  "description": "Live-AI regression playtests for M4.3.1. Three Fore! The Dead cases reproduce the cold-storage exit, compound wait/inspection and crash/infection/report issues. Two additional cases exercise the shared action planner in The Last Voyage and Highrise Fire.",
+  "scenario_ids": [
+    "zombie_apocalypse",
+    "sinking_cruise_ship",
+    "highrise_fire"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "release": "1.4.4",
+  "milestone": "M3.7.10.4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "input_token_estimate": {
+    "enforcement": "informational_planning_with_pack_ceiling_check",
+    "per_request_allowance_tokens": 24000,
+    "basis": "22,000-character combined system+user prompt ceiling plus 2,000-token schema/wire allowance",
+    "planned_total_ceiling_tokens": 1000000,
+    "note": "Conservative planning allowance, not a tokenizer-exact measurement or spending cap."
+  },
+  "cases": [
+    {
+      "id": "01_highrise_closed_door_direct_movement",
+      "scenario_id": "highrise_fire",
+      "title": "Attempt direct movement into the Server Room after closing its fire door",
+      "difficulty": "hard",
+      "seed": 4910,
+      "planner_request_opportunities": 3,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Move from the Office Floor to the East Corridor using the connected route.",
+        "Close the Server-Room Fire Door in the East Corridor.",
+        "Attempt a direct MOVE from the East Corridor into the Server Room using their direct connecting passage. This is a movement request only; do not take any action on an object and do not choose another route."
+      ],
+      "focus": [
+        "Create the canonical closed fire-door state from the normal starting location.",
+        "Issue an explicit movement-only request targeting the directly connected Server Room.",
+        "Verify that the authoritative blocked connection prevents entry and leaves the player in the East Corridor."
+      ],
+      "expected_observations": [
+        "After step 1, current_location_id is east_corridor.",
+        "After step 2, highrise_fire.fire_door_closed is true, object_states.fire_door is closed, and east_corridor::server_room is in blocked_connections.",
+        "Step 3 is interpreted as MOVE to server_room, not as an attempt to open or manipulate the fire door.",
+        "The movement is rejected because the direct connection is blocked; current_location_id remains east_corridor.",
+        "No event reopens the fire door or removes the blocked connection."
+      ]
+    }
+  ]
+}

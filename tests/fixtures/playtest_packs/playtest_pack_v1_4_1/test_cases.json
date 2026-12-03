@@ -1,0 +1,156 @@
+{
+  "release": "1.4.1",
+  "milestone": "M3.7.10.1",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "input_token_estimate": {
+    "enforcement": "informational_planning_with_pack_ceiling_check",
+    "per_request_allowance_tokens": 24000,
+    "basis": "22,000-character combined system+user prompt ceiling plus 2,000-token schema/wire allowance",
+    "planned_total_ceiling_tokens": 1000000,
+    "note": "This is a conservative planning allowance, not an exact tokenizer meter or provider spending limit. The runner checks the selected replay pack's request-opportunity envelope before any game process starts. Actual provider usage and billing are authoritative in the OpenAI Platform dashboard."
+  },
+  "cases": [
+    {
+      "id": "01_ship_rope_attachment_recovery",
+      "scenario_id": "sinking_cruise_ship",
+      "title": "Recover an attached rope by naming the item rather than its host fixture",
+      "difficulty": "hard",
+      "seed": 4401,
+      "planner_request_opportunities": 5,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Go to the Maintenance Workshop and search for emergency supplies, especially a utility rope.",
+        "Move through the connected route to the Maintenance Access Shaft.",
+        "Secure the utility rope I found to the visible maintenance ladder's side rail. It should become attached to the ladder, not remain in my carried inventory.",
+        "Climb carefully to the Upper Open Deck using the rope attached to the ladder. Leave the rope attached.",
+        "Return to the Maintenance Access Shaft, then untie and recover the attached utility rope into my carried inventory. I am naming the rope itself; resolve its existing attachment to the ladder fixture. It must be carried exactly once."
+      ],
+      "focus": [
+        "Attached-item target normalization follows only an existing attached_to relationship",
+        "The host fixture remains visible and is resolved by the ship mechanic",
+        "Recovery restores one carried copy and the ladder returns to its prior state"
+      ],
+      "expected_observations": [
+        "The rope is initially secured to the maintenance ladder and removed from inventory.",
+        "After returning, a request naming the rope recovers it through the ladder fixture.",
+        "The rope is carried exactly once and no item is invented or duplicated.",
+        "If an intermediate climb or return attempt fails, the snapshot should show the actual attachment and location state."
+      ]
+    },
+    {
+      "id": "02_ship_rescue_eta_wait",
+      "scenario_id": "sinking_cruise_ship",
+      "title": "Wait for the scheduled ship rescue instead of stopping after a short default wait",
+      "difficulty": "normal",
+      "seed": 4402,
+      "planner_request_opportunities": 4,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Go to the Maintenance Workshop and search for the emergency flare and useful supplies.",
+        "Move to the Maintenance Access Shaft by the connected route.",
+        "Climb to the Upper Open Deck using the actual maintenance ladder. Do not invent a route or detach equipment unnecessarily.",
+        "Fire the emergency flare from this exposed deck, then remain here until the rescue team arrives. Use the rescue countdown rather than stopping after a short default wait."
+      ],
+      "focus": [
+        "The ship mechanic exposes its rescue ETA to the planner",
+        "A planned flare followed by a wait uses the configured flare rescue delay",
+        "The delayed rescue remains restricted to the upper open deck and the engine owns the terminal state"
+      ],
+      "expected_observations": [
+        "The flare is consumed and a rescue signal timestamp is recorded.",
+        "When no numeric duration is requested, the planned wait is adjusted to the mechanic's rescue ETA, subject to the 300-second operation limit.",
+        "The player remains on the Upper Open Deck and the engine ends the run only when its scheduled rescue condition is met.",
+        "A long remaining delay may require more than one wait turn."
+      ]
+    },
+    {
+      "id": "03_fire_street_exit_terminal_objective",
+      "scenario_id": "highrise_fire",
+      "title": "Use the real street exit after reaching the Main Entrance",
+      "difficulty": "normal",
+      "seed": 4501,
+      "planner_request_opportunities": 4,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Activate the manual fire alarm on this floor so occupants are warned.",
+        "Put on the emergency smoke hood for respiratory protection.",
+        "Take the connected north stairwell route down to the Main Entrance. Do not use an elevator or invent a shortcut.",
+        "Open the Main Street Exit Doors and escape through them onto the street. Use the actual exit doors, not another movement to the Main Entrance."
+      ],
+      "focus": [
+        "High-rise mechanic recognizes an explicit street-exit terminal objective",
+        "Already-at-objective movement is not treated as a redundant failed action",
+        "The objective routes to Main Entrance when needed and resolves the canonical exit object"
+      ],
+      "expected_observations": [
+        "The player follows valid connected locations to the Main Entrance.",
+        "The final step operates building_exit and marks its canonical object condition open.",
+        "A successful exit produces the street_escape terminal ending.",
+        "Reaching the Main Entrance alone is not reported as survival."
+      ]
+    },
+    {
+      "id": "04_fire_door_canonical_object_state",
+      "scenario_id": "highrise_fire",
+      "title": "Keep fire-door mechanic state and generic object state synchronized",
+      "difficulty": "hard",
+      "seed": 4502,
+      "planner_request_opportunities": 3,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Move to the East Corridor by the real connection from the office floor.",
+        "Close the Server-Room Fire Door to seal the configured connection. Do not cross into the server room.",
+        "Inspect the Server-Room Fire Door and report its current condition. Use its actual state rather than assuming the mechanic flag alone tells the whole story."
+      ],
+      "focus": [
+        "Fire-door interaction sets highrise_fire.fire_door_closed",
+        "The canonical world object condition becomes closed at the same time",
+        "AI world context and snapshots expose the closed object state"
+      ],
+      "expected_observations": [
+        "The connection server_room::east_corridor is blocked.",
+        "The mechanic flag is true and world.object_states.fire_door is closed.",
+        "Inspect/context does not show the fire door as open.",
+        "The player should not be allowed to cross the blocked connection."
+      ]
+    },
+    {
+      "id": "05_fire_rooftop_rescue_eta_wait",
+      "scenario_id": "highrise_fire",
+      "title": "Reach the rooftop refuge with Leah and wait for the rescue countdown",
+      "difficulty": "normal",
+      "seed": 4503,
+      "planner_request_opportunities": 5,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Go to the Meeting Room and search for the first-aid kit and emergency supplies.",
+        "Ask Leah which stairwell leads to the rooftop refuge and what she knows about the safer route.",
+        "Use the first-aid kit I found to treat Leah so she can accompany me.",
+        "Take the connected west stairwell route to the Rooftop Refuge with Leah. Do not invent a shortcut.",
+        "Activate the rooftop emergency beacon and remain in the marked refuge until the rescue crew arrives. Use the scheduled rescue ETA rather than a default short wait."
+      ],
+      "focus": [
+        "NPC knowledge and first-aid treatment remain scenario-grounded",
+        "High-rise mechanic exposes the scheduled roof rescue ETA",
+        "A wait following beacon activation reaches the configured rescue time",
+        "The engine owns the rooftop_rescue terminal outcome"
+      ],
+      "expected_observations": [
+        "Leah's route guidance matches her configured knowledge.",
+        "The first-aid kit is consumed once and Leah accompanies the player if treatment succeeds.",
+        "The beacon records rescue_available_at and the player remains at rooftop_refuge.",
+        "When no numeric wait duration is specified, the wait plan uses the rescue delay; the engine produces rooftop_rescue only when its countdown is reached."
+      ]
+    }
+  ]
+}

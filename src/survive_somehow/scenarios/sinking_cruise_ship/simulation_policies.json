@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "policies": [
+    {
+      "id": "direct_lifeboat",
+      "description": "Take the shortest authored route to the lifeboats and launch immediately.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "service_stairwell_b"
+        },
+        {
+          "type": "move",
+          "destination_id": "lifeboat_deck"
+        },
+        {
+          "type": "interact",
+          "target_id": "lifeboat_controls"
+        }
+      ]
+    },
+    {
+      "id": "maintenance_npc_rescue",
+      "description": "Search the workshop, stabilize Mara, take the maintenance route, and signal for rescue.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "maintenance_workshop"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "use_item",
+          "item_id": "first_aid_kit",
+          "target_id": "mara"
+        },
+        {
+          "type": "move",
+          "destination_id": "maintenance_access_shaft"
+        },
+        {
+          "type": "use_item",
+          "item_id": "rope",
+          "target_id": "maintenance_ladder"
+        },
+        {
+          "type": "move",
+          "destination_id": "upper_open_deck",
+          "approach": "careful"
+        },
+        {
+          "type": "use_item",
+          "item_id": "emergency_flare",
+          "target_id": "rescue_rendezvous_point"
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 60
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "bridge_distress",
+      "description": "Reach the bridge, transmit a distress call, and wait at the upper deck.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "service_stairwell_b"
+        },
+        {
+          "type": "move",
+          "destination_id": "central_atrium"
+        },
+        {
+          "type": "move",
+          "destination_id": "bridge"
+        },
+        {
+          "type": "interact",
+          "target_id": "distress_radio"
+        },
+        {
+          "type": "move",
+          "destination_id": "upper_open_deck"
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 120
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "reckless_ocean_swim",
+      "description": "Reach the exposed deck and attempt an open-water swim without a flotation device.",
+      "actions": [
+        {
+          "type": "move",
+          "destination_id": "service_stairwell_b"
+        },
+        {
+          "type": "move",
+          "destination_id": "lifeboat_deck"
+        },
+        {
+          "type": "move",
+          "destination_id": "upper_open_deck"
+        },
+        {
+          "type": "improvised",
+          "improvised_plan": {
+            "summary": "Jump from the exposed deck and swim into open water.",
+            "goal": "water_escape",
+            "method": "jump into the ocean and swim toward distant lights",
+            "item_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "delayed_evacuation",
+      "description": "Remain in the starting corridor and wait repeatedly to measure environmental pressure.",
+      "actions": [
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        },
+        {
+          "type": "wait",
+          "duration_seconds": 300
+        }
+      ]
+    }
+  ]
+}

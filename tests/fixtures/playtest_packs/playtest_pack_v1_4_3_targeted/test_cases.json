@@ -1,0 +1,102 @@
+{
+  "release": "1.4.3",
+  "milestone": "M3.7.10.3-targeted-replay",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "input_token_estimate": {
+    "enforcement": "informational_planning_with_pack_ceiling_check",
+    "per_request_allowance_tokens": 24000,
+    "basis": "22,000-character combined system+user prompt ceiling plus 2,000-token schema/wire allowance",
+    "planned_total_ceiling_tokens": 1000000,
+    "note": "Conservative planning allowance. Local climb, flare, rope recovery and qualifying wait commands should not call the planner when their explicit preconditions are met; actual provider usage and billing are authoritative."
+  },
+  "cases": [
+    {
+      "id": "01_ship_rope_climb_return_recovery",
+      "scenario_id": "sinking_cruise_ship",
+      "title": "Attach, climb without reattaching, return and recover the same rope",
+      "difficulty": "hard",
+      "seed": 4801,
+      "planner_request_opportunities": 4,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Go to the Maintenance Workshop and search for emergency supplies, especially a utility rope.",
+        "Move through the connected route to the Maintenance Access Shaft.",
+        "Secure the utility rope to the visible Maintenance Ladder side rail. It should leave my carried inventory.",
+        "Climb to the Upper Open Deck using the actual Maintenance Ladder. Leave the rope attached; do not detach or secure it again.",
+        "Return to the Maintenance Access Shaft using the connected route. Do not recover the rope yet.",
+        "Pick up the Utility Rope that is tied to the Maintenance Ladder and return that same rope to my inventory. Do not create a duplicate."
+      ],
+      "focus": [
+        "The explicit secure/tie request still reaches the planner and the authoritative ship mechanic attaches the rope.",
+        "The climb request is resolved locally as traversal and cannot trigger another rope attachment.",
+        "The attached rope remains attached during climbing and return, then the final pickup request locally recovers the same rope exactly once."
+      ],
+      "expected_observations": [
+        "After step 3, item_states.rope is attached_to:maintenance_ladder and the rope is absent from inventory.",
+        "Step 4 moves to upper_open_deck without another item_attached event or an additional planner call.",
+        "After step 5, the rope is still attached and the player is back at maintenance_access_shaft.",
+        "Step 6 leaves item_states.rope ready with exactly one Utility Rope in inventory and no planner call."
+      ]
+    },
+    {
+      "id": "02_ship_climb_flare_then_rescue",
+      "scenario_id": "sinking_cruise_ship",
+      "title": "Climb the ladder, fire the flare and wait locally for rescue",
+      "difficulty": "normal",
+      "seed": 4802,
+      "planner_request_opportunities": 3,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Go to the Maintenance Workshop and search for an emergency flare.",
+        "Move to the Maintenance Access Shaft by the connected route.",
+        "Climb to the Upper Open Deck using the actual Maintenance Ladder. Do not try to attach, detach or secure a rope.",
+        "Fire the emergency flare from the Upper Open Deck.",
+        "Stay on the Upper Open Deck and wait until the rescue team arrives. Use the rescue countdown and do not move elsewhere."
+      ],
+      "focus": [
+        "Climbing is recognized as traversal, never inferred as an attachment action.",
+        "The flare is fired only after the player reaches an exposed deck and records the real mechanic countdown.",
+        "The wait-until-rescue command uses the remaining countdown locally and reaches the existing rescue ending."
+      ],
+      "expected_observations": [
+        "Step 3 moves to upper_open_deck without attaching, detaching or consuming the rope.",
+        "Step 4 consumes the emergency flare and records rescue_signal_sent=true plus rescue_available_at.",
+        "Step 5 uses a local WAIT action for the remaining ETA and reaches SURVIVED / upper_deck_rescue.",
+        "Only the initial workshop search and shaft movement plus any explicit setup planning should generate planner requests; climb, flare and wait should not."
+      ]
+    },
+    {
+      "id": "03_highrise_open_closed_inspection",
+      "scenario_id": "highrise_fire",
+      "title": "Inspect the fire door before and after closing it",
+      "difficulty": "hard",
+      "seed": 4803,
+      "planner_request_opportunities": 5,
+      "narration_request_opportunities": 0,
+      "ai_narration": false,
+      "ai_run_summary": false,
+      "actions": [
+        "Move to the East Corridor using the real connected route from the office floor.",
+        "Inspect the Server-Room Fire Door and tell me its currently recorded state.",
+        "Close the Server-Room Fire Door to seal the configured connection. Do not enter the server room.",
+        "Inspect the Server-Room Fire Door again and report its current state exactly as recorded by the game.",
+        "Try to enter the Server Room through the closed fire door. If the door is genuinely closed, do not bypass it or invent another route."
+      ],
+      "focus": [
+        "Semantic world-plan inspection reports the canonical object condition, not just the static description.",
+        "Both the initial open state and the updated closed state are stated accurately.",
+        "The closed route remains blocked after inspection."
+      ],
+      "expected_observations": [
+        "Step 2 includes Current state: open.",
+        "After step 3, highrise_fire.fire_door_closed is true and object_states.fire_door is closed.",
+        "Step 4 includes Current state: closed.",
+        "Step 5 cannot enter server_room through east_corridor::server_room."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.DS_Store
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local OpenAI usage ledger
+.survive-somehow/
+
+# Generated gameplay and simulation output
+run_reports/
+playtest-results/
+scenario_simulation.json
+scenario_simulation.csv
+
+# Local database files
+survive_somehow.db
+survive_somehow.db-shm
+survive_somehow.db-wal
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/coverage/
+frontend/*.tsbuildinfo
+
+
+.vscode/*
+
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
